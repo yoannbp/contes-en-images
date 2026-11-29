@@ -72,10 +72,37 @@ function nightingaleArt() {
     '<g transform="translate(272 96)" fill="#fff" stroke="#fff"><ellipse rx="7" ry="5" transform="rotate(-20)" stroke="none"/><path d="M6 -2 V-22 Q16 -18 15 -10" fill="none" stroke-linecap="round"/></g></g>' +
   '</svg>';
 }
+function wolfArt() {
+  var bg = 'wb' + (++gid);
+  return '<svg viewBox="0 0 400 300" role="img" aria-label="Un loup gris dans la forêt, sous la lune">' +
+    '<defs><linearGradient id="' + bg + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2B55"/><stop offset="1" stop-color="#3F5F7F"/></linearGradient></defs>' +
+    '<rect width="400" height="300" fill="url(#' + bg + ')"/>' +
+    '<circle cx="320" cy="62" r="44" fill="#FFF1B8" opacity=".16"/><circle cx="320" cy="62" r="30" fill="#FFF1B8"/>' +
+    '<g fill="#FFF3B0"><path d="M60 46 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3Z"/><path d="M160 80 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2Z"/><path d="M250 30 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2Z"/></g>' +
+    '<g fill="#1F4D3A"><path d="M30 230 L66 110 L102 230Z"/><path d="M90 230 L120 140 L150 230Z"/><path d="M290 230 L326 100 L362 230Z"/><path d="M350 230 L376 150 L402 230Z"/></g>' +
+    '<g fill="#14352A"><path d="M-10 240 L22 150 L54 240Z"/><path d="M240 240 L268 160 L296 240Z"/></g>' +
+    '<rect y="224" width="400" height="76" fill="#2B7A4B"/><ellipse cx="200" cy="250" rx="190" ry="14" fill="#fff" opacity=".12"/>' +
+    '<g transform="translate(200 190)">' +
+      '<path d="M-96 36 Q-150 20 -140 -26 Q-120 -4 -90 6Z" fill="#7C8794" stroke="#14284B" stroke-width="3" stroke-linejoin="round"/>' +
+      '<ellipse cx="-30" cy="14" rx="76" ry="40" fill="#8E99A6" stroke="#14284B" stroke-width="3"/>' +
+      '<path d="M-60 50 L-60 72 M-24 52 L-24 72 M18 52 L18 72 M52 46 L52 72" stroke="#6B7582" stroke-width="12" stroke-linecap="round"/>' +
+      '<path d="M-6 6 Q30 -6 52 -22 L70 4 Q34 36 -6 40Z" fill="#8E99A6" stroke="#14284B" stroke-width="3" stroke-linejoin="round"/>' +
+      '<circle cx="58" cy="-34" r="34" fill="#8E99A6" stroke="#14284B" stroke-width="3"/>' +
+      '<path d="M34 -56 L38 -92 L62 -64Z" fill="#8E99A6" stroke="#14284B" stroke-width="3" stroke-linejoin="round"/><path d="M42 -62 L42 -80 L54 -66Z" fill="#E8A6B0"/>' +
+      '<path d="M66 -62 L92 -90 L92 -54Z" fill="#8E99A6" stroke="#14284B" stroke-width="3" stroke-linejoin="round"/><path d="M78 -62 L88 -78 L88 -60Z" fill="#E8A6B0"/>' +
+      '<path d="M62 -24 Q100 -26 112 -12 Q112 8 88 10 Q66 8 58 -4Z" fill="#C9D0D8" stroke="#14284B" stroke-width="3" stroke-linejoin="round"/>' +
+      '<ellipse cx="112" cy="-12" rx="8" ry="6" fill="#14284B"/>' +
+      '<path d="M70 4 Q92 14 106 4" fill="none" stroke="#14284B" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M82 6 l4 8 l4 -8Z" fill="#fff"/>' +
+      '<circle cx="62" cy="-44" r="7" fill="#FFE08A"/><ellipse cx="64" cy="-44" rx="2.6" ry="5.4" fill="#14284B"/>' +
+    '</g>' +
+  '</svg>';
+}
 var COMPTINES = [
   { title: 'Ah ! les crocodiles', uri: 'spotify:track:5jjltOC5Jzto54fcojObdK', art: crocArt },
   { title: 'Ah ! vous dirai-je, maman', uri: 'spotify:track:79dF82cCKxxrO7I05CykxP', art: candyArt },
-  { title: 'À la claire fontaine', uri: 'spotify:track:4aDwh1E15pW1nXRxbvXqHY', art: nightingaleArt }
+  { title: 'À la claire fontaine', uri: 'spotify:track:4aDwh1E15pW1nXRxbvXqHY', art: nightingaleArt },
+  { title: 'Promenons-nous dans les bois', uri: 'spotify:track:5TdhU3fiZbC247YwqFTlAQ', art: wolfArt }
 ];
 
 var $ = function (id) { return document.getElementById(id); };
