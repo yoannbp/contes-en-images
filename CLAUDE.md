@@ -18,7 +18,7 @@ et des dessins SVG apparaissent au fil de la narration. Projet personnel de Paul
    Un dessin = une fonction qui renvoie un `<svg viewBox="0 0 400 300">` via `scene(titre, fond, [parties])`.
    Chaque `it(...)` est un élément qui « surgit » à son tour (ordre d'apparition = ordre dans le tableau).
 2. **Drapeaux** : objet `FL` (`FL.code = [largeur, hauteur, svg]`), `flagArt`, `flagScene`, `flagSceneA`, `flagTile`.
-3. **Histoires** : tableau `STORIES` (3 contes d'origine), puis un bloc par voyage qui s'insère avec
+3. **Histoires** (titres numérotés : « 1. Europe » … « 7. Antarctique ») : tableau `STORIES` (3 contes d'origine), puis un bloc par voyage qui s'insère avec
    `STORIES.unshift(...)` / `STORIES.splice(i, 0, ...)`. Ordre final affiché : Europe, Afrique, Asie, Amérique du Nord, Amérique du Sud, Océanie, Antarctique, puis les 3 contes.
 4. **Étagère** : construit les cartes (durée estimée = nombre de caractères / 14).
 5. **Lecteur** : `openStory`, `start`, synthèse vocale du navigateur (`speechSynthesis`, voix française de l'appareil), bande de cases en bas.
@@ -26,7 +26,7 @@ et des dessins SVG apparaissent au fil de la narration. Projet personnel de Paul
 ## Format d'une histoire
 ```js
 STORIES.splice(3, 0, {
-  title: 'Voyage en …', coverArt: maFonctionCouverture, mark: '?',
+  title: '8. …', coverArt: maFonctionCouverture, mark: '?',
   tiles: ['us', 'ca'].map(flagTile),            // une case (drapeau) par pays, dans l'ordre
   scenes: [
     { tile: -1, text: 'Intro…', art: monDessinIntro },            // tile -1 = aucune case

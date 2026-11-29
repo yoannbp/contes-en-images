@@ -548,7 +548,7 @@ function chamonixArt() {
 }
 
 STORIES.unshift({
-  title: 'Voyage en Europe', coverArt: coverArt, mark: '?',
+  title: '1. Europe', coverArt: coverArt, mark: '?',
   tiles: ['uk', 'is', 'dk', 'no', 'pl', 'de', 'be', 'fr', 'es', 'it', 'gr'].map(flagTile),
   scenes: [
     { tile: -1, text: 'Salut ! On va faire un voyage extraordinaire à travers les 7 continents de la planète Terre. On va commencer en Europe. Let’s go !', art: europeIntroArt },
@@ -886,7 +886,7 @@ function finAfArt() {
 }
 
 STORIES.splice(1, 0, {
-  title: 'Voyage en Afrique', coverArt: coverAfArt, mark: '?',
+  title: '2. Afrique', coverArt: coverAfArt, mark: '?',
   tiles: ['tn', 'ma', 'eg', 'ml', 'ne', 'td', 'dj', 'gh', 'ng', 'tz', 'ke', 'cd', 'cg', 'sn', 'za', 'mg', 'sc', 'so', 'sd'].map(flagTile),
   scenes: [
     { tile: -1, text: 'J’ai adoré l’Europe ! Maintenant, c’est l’Afrique !', art: introArt },
@@ -1282,7 +1282,7 @@ function finAsiaArt() {
 }
 
 STORIES.splice(2, 0, {
-  title: 'Voyage en Asie', coverArt: coverAsiaArt, mark: '?',
+  title: '3. Asie', coverArt: coverAsiaArt, mark: '?',
   tiles: ['am', 'tr', 'sy', 'il', 'sa', 'ae', 'ir', 'kz', 'in', 'np', 'cn', 'jp', 'mn', 'id'].map(flagTileA),
   scenes: [
     { tile: -1, text: 'J’ai adoré l’Afrique ! Maintenant c’est l’Asie !', art: asiaIntroArt },
@@ -1523,7 +1523,7 @@ function naCoverArt() {
 }
 
 STORIES.splice(3, 0, {
-  title: 'Voyage en Amérique du Nord', coverArt: naCoverArt, mark: '?',
+  title: '4. Amérique du Nord', coverArt: naCoverArt, mark: '?',
   tiles: ['us', 'ca', 'mx', 'pa', 'jm', 'cu', 'bs', 'tt', 'cr'].map(flagTile),
   scenes: [
     { tile: -1, text: 'Asie, puis Amérique du Nord !', art: naIntroArt },
@@ -1742,7 +1742,7 @@ function saCoverArt() {
 }
 
 STORIES.splice(4, 0, {
-  title: 'Voyage en Amérique du Sud', coverArt: saCoverArt, mark: '?',
+  title: '5. Amérique du Sud', coverArt: saCoverArt, mark: '?',
   tiles: ['co', 'ec', 'pe', 'bo', 'ar', 'uy', 'br'].map(flagTile),
   scenes: [
     { tile: -1, text: 'C’était bien, l’Amérique du Nord. Maintenant, c’est l’Amérique du Sud.', art: saIntroArt },
@@ -1975,7 +1975,7 @@ function finOcArt() {
 }
 
 STORIES.splice(5, 0, {
-  title: 'Voyage en Océanie', coverArt: coverOcArt, mark: '?',
+  title: '6. Océanie', coverArt: coverOcArt, mark: '?',
   tiles: ['au', 'nz', 'to', 'tv', 'fj', 'pg', 'nr', 'vu'].map(flagTile),
   scenes: [
     { tile: -1, text: 'J’ai adoré l’Amérique du Sud ! C’est vrai, mais maintenant c’est l’Océanie !', art: oceaniaIntroArt },
@@ -2141,7 +2141,7 @@ function antTile(kind) {
 }
 
 STORIES.splice(6, 0, {
-  title: 'Voyage en Antarctique', coverArt: coverAntArt, mark: '?',
+  title: '7. Antarctique', coverArt: coverAntArt, mark: '?',
   tiles: [antTile(0), antTile(1), antTile(2)],
   scenes: [
     { tile: -1, text: 'J’ai adoré l’Océanie ! Ouais, direction l’Antarctique !', art: antIntroArt },
