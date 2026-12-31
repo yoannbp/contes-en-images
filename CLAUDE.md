@@ -83,9 +83,7 @@ STORIES.splice(3, 0, {
 - Antarctique : « 1 500 habitants » (la population varie : environ 1 000 en hiver, 5 000 en été, des scientifiques) ; pas de drapeau officiel (cases et dessins sans drapeau) ;
   « Un orque » (on dit aussi « une orque ») ; texte corrigé : « Que mangent les orques ? » et « où vous irez ».
   Crédits après « Fin » (texte de Paul) : « Crédits, voix de Paul. Vous avez écouté les 7 continents. » (écran avec les 7 continents).
-- Gravité et magnétisme : « Quand un métal rencontre un autre métal, ils s’attirent » (inexact : seuls certains métaux, comme le fer, sont attirés par un aimant) ;
-  « Isaac Newton… dans les années 1800 » (la légende de la pomme date de 1666, donc années 1600) ; « plus un objet est lourd, plus il a de gravité » (simplification) ;
-  « lisse + peu lisse, on ne bouge pas » (les surfaces rugueuses frottent plus, les lisses glissent) ; pas de « Fin » dans le texte de Paul (histoire finie sur la pomme dans le tiroir).
+- Gravité et magnétisme : erreurs de fait corrigées à la demande de Paul (aimant + fer, années 1600, surfaces peu lisses, « attire les autres objets ») ; pas de « Fin » dans le texte de Paul (histoire finie sur la pomme dans le tiroir).
   Corrections d’orthographe faites : s’appelle, aide-moi, sauve-nous, connectez-vous, plaît, quelques, côté, est-ce que, accords des pluriels.
 - Hauteurs vérifiées en nov. 2026 : Mont-Blanc 4 807 m, tour Eiffel 330 m.
 
