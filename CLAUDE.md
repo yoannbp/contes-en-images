@@ -19,7 +19,7 @@ et des dessins SVG apparaissent au fil de la narration. Projet personnel de Paul
    Chaque `it(...)` est un élément qui « surgit » à son tour (ordre d'apparition = ordre dans le tableau).
 2. **Drapeaux** : objet `FL` (`FL.code = [largeur, hauteur, svg]`), `flagArt`, `flagScene`, `flagSceneA`, `flagTile`.
 3. **Histoires** (titres numérotés : « 1. Europe » … « 7. Antarctique ») : tableau `STORIES` (3 contes d'origine), puis un bloc par voyage qui s'insère avec
-   `STORIES.unshift(...)` / `STORIES.splice(i, 0, ...)`. Ordre final affiché : Europe, Afrique, Asie, Amérique du Nord, Amérique du Sud, Océanie, Antarctique, puis les 3 contes.
+   `STORIES.unshift(...)` / `STORIES.splice(i, 0, ...)`. Ordre final affiché : Europe, Afrique, Asie, Amérique du Nord, Amérique du Sud, Océanie, Antarctique, « 1. Gravité et magnétisme » (histoire de science, texte de Paul, 3 Super Robots : Roméo, Emma, Arthur ; cases : aimant, parc, pommier, tableau), puis les 3 contes.
 4. **Étagère** : construit les cartes (durée estimée = nombre de caractères / 14).
 5. **Lecteur** : `openStory`, `start`, synthèse vocale du navigateur (`speechSynthesis`, voix française de l'appareil), bande de cases en bas.
 
@@ -83,6 +83,10 @@ STORIES.splice(3, 0, {
 - Antarctique : « 1 500 habitants » (la population varie : environ 1 000 en hiver, 5 000 en été, des scientifiques) ; pas de drapeau officiel (cases et dessins sans drapeau) ;
   « Un orque » (on dit aussi « une orque ») ; texte corrigé : « Que mangent les orques ? » et « où vous irez ».
   Crédits après « Fin » (texte de Paul) : « Crédits, voix de Paul. Vous avez écouté les 7 continents. » (écran avec les 7 continents).
+- Gravité et magnétisme : « Quand un métal rencontre un autre métal, ils s’attirent » (inexact : seuls certains métaux, comme le fer, sont attirés par un aimant) ;
+  « Isaac Newton… dans les années 1800 » (la légende de la pomme date de 1666, donc années 1600) ; « plus un objet est lourd, plus il a de gravité » (simplification) ;
+  « lisse + peu lisse, on ne bouge pas » (les surfaces rugueuses frottent plus, les lisses glissent) ; pas de « Fin » dans le texte de Paul (histoire finie sur la pomme dans le tiroir).
+  Corrections d’orthographe faites : s’appelle, aide-moi, sauve-nous, connectez-vous, plaît, quelques, côté, est-ce que, accords des pluriels.
 - Hauteurs vérifiées en nov. 2026 : Mont-Blanc 4 807 m, tour Eiffel 330 m.
 
 ## Hébergement

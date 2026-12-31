@@ -2160,6 +2160,172 @@ STORIES.splice(6, 0, {
   ]
 });
 
+/* ---------- Histoire : gravité et magnétisme ---------- */
+function magnet(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    '<ellipse cx="0" cy="2" rx="62" ry="8" fill="#14284B" opacity=".18"/>' +
+    '<path d="M-40 0 V-60 A40 40 0 0 1 40 -60 V0" fill="none" stroke="#14284B" stroke-width="32"/>' +
+    '<path d="M-40 0 V-60 A40 40 0 0 1 40 -60 V0" fill="none" stroke="#E63946" stroke-width="26"/>' +
+    '<path d="M-47 -58 A47 47 0 0 1 -20 -86" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>' +
+    '<rect x="-53" y="-26" width="26" height="26" fill="#DCE3EC" stroke="#14284B" stroke-width="3"/><rect x="27" y="-26" width="26" height="26" fill="#DCE3EC" stroke="#14284B" stroke-width="3"/></g>';
+}
+function robot(x, y, s, c, mode) {
+  var arms = mode === 'up' ? '<path d="M-24 -60 L-44 -90 M24 -60 L44 -90" stroke="#14284B" stroke-width="6" stroke-linecap="round" fill="none"/>' :
+    mode === 'out' ? '<path d="M-24 -56 L-50 -56 M24 -56 L50 -56" stroke="#14284B" stroke-width="6" stroke-linecap="round" fill="none"/>' :
+    '<path d="M-24 -56 L-40 -34 M24 -56 L40 -34" stroke="#14284B" stroke-width="6" stroke-linecap="round" fill="none"/>';
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    '<rect x="-16" y="-22" width="10" height="22" rx="4" fill="#47608A"/><rect x="6" y="-22" width="10" height="22" rx="4" fill="#47608A"/>' + arms +
+    '<rect x="-24" y="-74" width="48" height="56" rx="12" fill="' + c + '" stroke="#14284B" stroke-width="3"/><circle cx="0" cy="-46" r="7" fill="#FFE08A" stroke="#14284B" stroke-width="2"/>' +
+    '<path d="M0 -110 V-122" stroke="#14284B" stroke-width="3"/><circle cx="0" cy="-124" r="5" fill="' + c + '" stroke="#14284B" stroke-width="2"/>' +
+    '<rect x="-21" y="-110" width="42" height="34" rx="10" fill="#E6EEF7" stroke="#14284B" stroke-width="3"/>' +
+    '<circle cx="-9" cy="-94" r="5" fill="#14284B"/><circle cx="9" cy="-94" r="5" fill="#14284B"/><circle cx="-8" cy="-95" r="1.6" fill="#fff"/><circle cx="10" cy="-95" r="1.6" fill="#fff"/>' +
+    '<path d="M-8 -83 Q0 -77 8 -83" fill="none" stroke="#14284B" stroke-width="3" stroke-linecap="round"/></g>';
+}
+var RC = { r: '#FF6B4A', e: '#FF8FB8', a: '#4D96FF' };
+function pill(x, y, w, txt, size, bg) {
+  return '<rect x="' + (x - w / 2) + '" y="' + (y - size - 4) + '" width="' + w + '" height="' + (size + 18) + '" rx="' + ((size + 18) / 2) + '" fill="' + (bg || '#FFE08A') + '" stroke="#14284B" stroke-width="3"/>' + label(x, y + 4, txt, size, '#14284B');
+}
+function tableBg() {
+  return '<rect y="206" width="400" height="94" fill="#C98B4B"/><path d="M0 206 H400" stroke="#8A5A2B" stroke-width="5"/><path d="M0 238 H400 M0 270 H400" stroke="#A8703E" stroke-width="3"/>';
+}
+function gravCoverArt() {
+  return scene('Un aimant posé sur une table', grad('#CFE8FA', '#F4FAFF'), [
+    it('<rect x="0" y="0" width="400" height="206" fill="#F2F8FD"/><path d="M30 40 H120 M280 70 H370" stroke="#D3E6F3" stroke-width="10" stroke-linecap="round"/>'),
+    it(tableBg()),
+    it(magnet(200, 238, 1.55)),
+    it('<g fill="#9AA6B5" stroke="#14284B" stroke-width="2"><rect x="96" y="222" width="30" height="5" rx="2.5" transform="rotate(-12 111 224)"/><rect x="278" y="226" width="26" height="5" rx="2.5" transform="rotate(10 291 228)"/></g>'),
+    stars([[60, 60, 3], [340, 40, 3], [310, 120, 2.5], [80, 130, 2.5]])
+  ]);
+}
+function gravIntroArt() {
+  return scene('Les Super Robots : Roméo, Emma et Arthur', grad('#CFE8FA', '#EAF8D7'), [
+    it(pill(200, 64, 270, 'Super Robots', 34)),
+    it(robot(90, 252, 1.15, RC.r, 'up') + label(90, 282, 'Roméo', 18)),
+    it(robot(200, 252, 1.15, RC.e, 'up') + label(200, 282, 'Emma', 18)),
+    it(robot(310, 252, 1.15, RC.a, 'up') + label(310, 282, 'Arthur', 18)),
+    stars([[40, 50, 3], [360, 50, 3], [330, 130, 2.5], [60, 130, 2.5]])
+  ]);
+}
+function gravByeArt() {
+  return scene('Au revoir les enfants, à demain', grad('#4B5FA8', '#9AA9E8'), [
+    it('<circle cx="330" cy="60" r="34" fill="#FFF1B8"/>'),
+    it(label(200, 70, 'À demain !', 40, '#fff')),
+    it(robot(100, 262, 1.1, RC.r, 'up') + robot(200, 262, 1.1, RC.e, 'up') + robot(300, 262, 1.1, RC.a, 'up')),
+    stars([[50, 40, 3], [150, 30, 2.5], [260, 28, 3]])
+  ]);
+}
+function gravStuckArt() {
+  return scene('Arthur et Roméo collés à un aimant', grad('#CFE8FA', '#F4FAFF'), [
+    it(tableBg()),
+    it(magnet(200, 250, 1.5)),
+    it(robot(100, 270, .9, RC.a, 'out')),
+    it(robot(300, 270, .9, RC.r, 'out') + robot(370, 270, .5, RC.e, 'side')),
+    it(label(100, 70, 'Au secours !', 24, '#4D96FF') + label(300, 70, 'Ha ha !', 26, '#FF6B4A')),
+    stars([[200, 36, 3], [40, 150, 2.5], [360, 150, 2.5]])
+  ]);
+}
+function gravMetalArt() {
+  var nails = '';
+  [[60, 200, -20], [100, 232, 15], [300, 210, 25], [340, 236, -10], [150, 252, 5], [250, 252, -15]].forEach(function (n) {
+    nails += '<g transform="translate(' + n[0] + ' ' + n[1] + ') rotate(' + n[2] + ')"><rect x="-16" y="-3" width="32" height="6" rx="3" fill="#B9C3D0" stroke="#14284B" stroke-width="2"/><circle cx="-16" cy="0" r="5" fill="#B9C3D0" stroke="#14284B" stroke-width="2"/></g>';
+  });
+  return scene('Le métal est attiré par l’aimant', grad('#EAF2FA', '#F9FCFF'), [
+    it(tableBg()),
+    it(magnet(200, 236, 1.35)),
+    it(nails),
+    it(label(200, 50, 'Métal + métal = aimants !', 24))
+  ]);
+}
+function gravSwingArt() {
+  return scene('Dans un parc, trois robots et une balançoire', grad('#BFE8FF', '#EAF8D7'), [
+    sun(340, 50, 24, '#FFD23F'),
+    it('<path d="M0 240 Q100 215 200 235 T400 228 V300 H0Z" fill="#6DBB5A"/>'),
+    it('<path d="M104 64 L76 246 M296 64 L324 246" stroke="#8A5A2B" stroke-width="9" stroke-linecap="round"/><rect x="96" y="56" width="208" height="13" rx="6" fill="#8A5A2B"/>'),
+    it('<path d="M170 68 V172 M230 68 V172" stroke="#14284B" stroke-width="3"/>' + robot(200, 190, .62, RC.e, 'side') + '<rect x="156" y="172" width="88" height="10" rx="5" fill="#E8B84A" stroke="#14284B" stroke-width="3"/>'),
+    it(robot(46, 270, .8, RC.r, 'up') + robot(354, 270, .8, RC.a, 'up')),
+    it(pill(46, 106, 70, 'Moi !', 22, '#fff') + pill(354, 106, 70, 'Moi !', 22, '#fff'))
+  ]);
+}
+function gravFrictionArt() {
+  var zig = 'M0 220';
+  for (var k = 0; k < 20; k++) zig += ' l10 -9 l10 9';
+  return scene('Frotter, pousser et tirer : la friction', grad('#E6F3FB', '#FFF3DC'), [
+    it(label(200, 50, 'Friction', 40)),
+    it('<rect y="220" width="400" height="80" fill="#B9A58A"/><path d="' + zig + '" fill="none" stroke="#8A7556" stroke-width="5" stroke-linejoin="round"/>'),
+    it('<rect x="150" y="150" width="100" height="68" rx="8" fill="#FF9F1C" stroke="#14284B" stroke-width="4"/>'),
+    it('<path d="M40 184 H140" stroke="#E63946" stroke-width="8" stroke-linecap="round"/><path d="M40 172 l-14 12 l14 12Z" fill="#E63946"/>' + label(88, 160, 'poussée', 20, '#E63946')),
+    it('<path d="M260 184 H360" stroke="#4D96FF" stroke-width="8" stroke-linecap="round"/><path d="M360 172 l14 12 l-14 12Z" fill="#4D96FF"/>' + label(312, 160, 'traction', 20, '#4D96FF'))
+  ]);
+}
+function gravBoardArt(lines) {
+  return function () {
+    var out = '';
+    lines.forEach(function (l, i) { out += label(200, 92 + i * 46, l, 16, '#fff'); });
+    return scene('Le tableau avec les infos apprises', grad('#CFE8FA', '#F4FAFF'), [
+      it('<rect x="22" y="22" width="356" height="196" rx="10" fill="#2F6B4F" stroke="#8A5A2B" stroke-width="9"/>' + label(200, 56, 'Infos', 26, '#FFE08A') + out),
+      it(robot(90, 292, .5, RC.r, 'up') + robot(200, 292, .5, RC.e, 'up') + robot(310, 292, .5, RC.a, 'up'))
+    ]);
+  };
+}
+function gravAppleArt() {
+  return scene('Isaac Newton et la pomme qui tombe d’un pommier', grad('#BFE8FF', '#EAF8D7'), [
+    it('<path d="M0 240 Q100 218 200 236 T400 228 V300 H0Z" fill="#6DBB5A"/>'),
+    it('<rect x="60" y="100" width="26" height="140" fill="#8A5A2B"/><circle cx="74" cy="80" r="52" fill="#3C9A4A"/><circle cx="36" cy="100" r="34" fill="#4CAF50"/><circle cx="112" cy="98" r="36" fill="#4CAF50"/>'),
+    it('<circle cx="112" cy="112" r="9" fill="#E63946" stroke="#14284B" stroke-width="2"/><circle cx="56" cy="64" r="9" fill="#E63946" stroke="#14284B" stroke-width="2"/>'),
+    it(robot(150, 270, .85, RC.a, 'up') + '<circle cx="150" cy="150" r="10" fill="#E63946" stroke="#14284B" stroke-width="2"/>' + label(196, 150, 'Aïe !', 22, '#E63946')),
+    it('<circle cx="300" cy="170" r="26" fill="#F0C9A0" stroke="#14284B" stroke-width="3"/><path d="M272 170 Q268 138 300 138 Q332 138 328 170 Q316 152 300 152 Q284 152 272 170Z" fill="#fff" stroke="#14284B" stroke-width="3"/><rect x="278" y="196" width="44" height="62" rx="12" fill="#8A5A2B" stroke="#14284B" stroke-width="3"/><path d="M292 178 Q300 186 308 178" fill="none" stroke="#14284B" stroke-width="3" stroke-linecap="round"/><circle cx="291" cy="166" r="3" fill="#14284B"/><circle cx="309" cy="166" r="3" fill="#14284B"/>'),
+    it(pill(300, 116, 150, 'Isaac Newton', 20))
+  ]);
+}
+function gravClassArt() {
+  return scene('Dans une classe, les têtes des robots sont des aimants', grad('#FFF3DC', '#FFE9C7'), [
+    it('<rect y="230" width="400" height="70" fill="#D9B98C"/><rect x="40" y="26" width="320" height="86" rx="8" fill="#2F6B4F" stroke="#8A5A2B" stroke-width="7"/>' + label(200, 82, 'Aimants !', 36, '#fff')),
+    it(robot(90, 270, 1, RC.e, 'out') + robot(310, 270, 1, RC.a, 'out')),
+    it('<rect x="150" y="150" width="50" height="22" fill="#E63946" stroke="#14284B" stroke-width="3"/><rect x="200" y="150" width="50" height="22" fill="#4D96FF" stroke="#14284B" stroke-width="3"/>' + label(175, 167, 'N', 16, '#fff') + label(225, 167, 'S', 16, '#fff')),
+    it('<path d="M140 190 H160 M260 190 H240" stroke="#14284B" stroke-width="5" stroke-linecap="round"/>'),
+    stars([[200, 130, 3], [130, 140, 2.5], [270, 140, 2.5]])
+  ]);
+}
+function gravDrawerArt() {
+  return scene('Une pomme est dans le tiroir', grad('#E6F3FB', '#FFF3DC'), [
+    it('<rect x="40" y="130" width="320" height="30" rx="6" fill="#8A5A2B" stroke="#14284B" stroke-width="3"/><rect x="60" y="160" width="280" height="110" fill="#A8703E" stroke="#14284B" stroke-width="3"/>'),
+    it('<rect x="100" y="186" width="200" height="58" rx="6" fill="#6B4423" stroke="#14284B" stroke-width="3"/><circle cx="200" cy="224" r="22" fill="#E63946" stroke="#14284B" stroke-width="3"/><path d="M200 204 q4 -10 12 -12" stroke="#3C9A4A" stroke-width="4" fill="none" stroke-linecap="round"/>'),
+    it(robot(50, 262, .6, RC.r, 'side') + robot(350, 262, .6, RC.a, 'side')),
+    it(label(200, 96, '?', 70, '#E63946'))
+  ]);
+}
+function gravTile(kind) {
+  return function () {
+    var inner = kind === 0 ? magnet(200, 250, 1.7)
+      : kind === 1 ? '<path d="M110 60 L84 250 M290 60 L316 250" stroke="#8A5A2B" stroke-width="11" stroke-linecap="round"/><rect x="100" y="52" width="200" height="14" rx="7" fill="#8A5A2B"/><path d="M170 66 V170 M230 66 V170" stroke="#14284B" stroke-width="4"/><rect x="152" y="170" width="96" height="12" rx="6" fill="#E8B84A" stroke="#14284B" stroke-width="3"/>'
+      : kind === 2 ? '<rect x="186" y="150" width="28" height="120" fill="#8A5A2B"/><circle cx="200" cy="120" r="72" fill="#3C9A4A"/><circle cx="170" cy="150" r="9" fill="#E63946"/><circle cx="236" cy="110" r="9" fill="#E63946"/><circle cx="200" cy="222" r="12" fill="#E63946" stroke="#14284B" stroke-width="3"/>'
+      : '<rect x="40" y="50" width="320" height="190" rx="12" fill="#2F6B4F" stroke="#8A5A2B" stroke-width="10"/><path d="M80 110 H320 M80 160 H280 M80 205 H300" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".85"/>';
+    return '<svg viewBox="0 0 400 300" role="img" aria-label="' + ['Un aimant', 'Une balançoire', 'Un pommier', 'Un tableau'][kind] + '"><rect width="400" height="300" fill="' + (kind === 3 ? '#F4FAFF' : '#DCEBFA') + '"/>' + inner + '</svg>';
+  };
+}
+
+STORIES.splice(7, 0, {
+  title: '1. Gravité et magnétisme', coverArt: gravCoverArt, mark: '?',
+  tiles: [gravTile(0), gravTile(1), gravTile(2), gravTile(3)],
+  scenes: [
+    { tile: -1, text: 'Bonjour. On est des robots et on s’appelle Roméo, Emma et Arthur. On est les Super Robots ! On va apprendre plein de choses sur la science. Commençons avec la gravité et le magnétisme.', art: gravIntroArt },
+    { tile: -1, text: 'Au revoir les enfants ! Demain nous allons commencer à explorer la science et on va se pencher sur la gravité et le magnétisme. Au revoir ! Oh ! Je connais notre première destination. Let’s go !', art: gravByeArt },
+
+    { tile: 0, text: 'Regarde ! Alors, Arthur recule de 3 pas. Oh, je suis collé ! Roméo, aide-moi ! Ha ha ha ha ! Hi hi ha ha ! Euh… Oh non ! Je suis coincé moi aussi ! Emma, sauve-nous !', art: gravStuckArt },
+    { tile: 0, text: 'Ha ha ha ha ! Bah, pourquoi tu rigoles ? Rien de grave, les garçons ! Vous êtes coincés sur un aimant ! Quand un métal rencontre un autre métal, ils s’attirent. Comme des aimants ! Et alors ! On est des robots, on est fait de métal ! Ça veut dire qu’on est des aimants ! Zut, j’avais pas pensé à ça ! Allez, allons voyager autre part ! Super Robots, connectez-vous !', art: gravMetalArt },
+
+    { tile: 1, text: 'Oh ! On est dans un parc ! Youpi ! J’adore les parcs ! Une balançoire ! Roméo, pousse-moi s’il te plaît ! Pourquoi moi ? Quand c’est mon tour, il n’y a plus personne ! Donc en premier c’est moi ! Non, c’est moi ! Moi ! Moi !', art: gravSwingArt },
+    { tile: 1, text: 'Aha ! Je sens quelques frictions entre vous ! C’est quoi une friction ? C’est quand quelque chose se frotte contre quelque chose d’autre ! Quand on pousse, on parle de poussée, et quand on tire on parle de traction. Il faut savoir que quand quelque chose de lisse rencontre une chose peu lisse, on ne bouge pas. Cela crée plus de friction.', art: gravFrictionArt },
+    { tile: 1, text: 'Emma, charge ces informations sur le réseau et on pourra continuer. Info numéro 1 : Quand deux métaux se rencontrent, ils s’attirent en créant du magnétisme. Info numéro 2 : Une friction, c’est quand deux choses se frottent l’une contre l’autre. Quand on pousse, on parle de poussée et quand on tire, on parle de traction. Info numéro 3 : Quand quelque chose de lisse rencontre quelque chose de peu lisse, il ne bouge pas. Super Robots, connectez-vous !', art: gravBoardArt(['1. Métal + métal : magnétisme', '2. Friction : frotter, pousser, tirer', '3. Lisse + peu lisse : on ne bouge pas']) },
+
+    { tile: 2, text: 'Alors… On est en Angleterre dans les années 1800. Un pommier. Qui c’est ce monsieur ? C’est Isaac Newton. Aïe ! Une pomme m’est tombée sur la tête ! Oh ! Pourquoi Isaac Newton est si heureux ? Arthur… L’humain vient juste de découvrir la gravité ! Il a aussi compris que plus un objet est lourd, plus il a de gravité. Super Robots, connectez-vous !', art: gravAppleArt },
+
+    { tile: 3, text: 'On est… dans une classe ! Je vous transforme en aimants ! Ah ! Arthur, rapproche ta tête de celle d’Emma ! Elles se retirent ! Maintenant, Emma, rapproche ta tête des pieds d’Arthur. Ils se rapprochent ! Oh ! On est collés ! Je voulais faire ça sans avoir à toucher les pieds puants d’Arthur. Hé ! Je vais utiliser la force pour vous séparer. Voilà ! Dans 5 secondes vous ne serez plus des aimants. 5, 4, 3, 2, 1 et 0 ! Super Robots, connectez-vous !', art: gravClassArt },
+    { tile: 3, text: 'On est là ! Je vais télécharger ces infos sur le réseau. Écrivez tout ce que l’on a appris aujourd’hui au tableau. Info numéro 1 : Isaac Newton a découvert la gravité en Angleterre dans les années 1800. Info numéro 2 : Si deux pôles identiques sont à côté, ils se retirent et s’éloignent. Info numéro 3 : Si deux pôles non identiques sont l’un à côté de l’autre, ils se rapprochent.', art: gravBoardArt(['1. Newton : la gravité (Angleterre)', '2. Pôles identiques : ils s’éloignent', '3. Pôles différents : ils se rapprochent']) },
+    { tile: 3, text: 'Vite ! Les enfants sont là ! Bonjour les enfants ! Vous avez fait des recherches sur la gravité et le magnétisme ? Bien. Mais, qui a déjà écrit tout ça ? Hé ! Est-ce que c’est une pomme qui est dans le tiroir ?', art: gravDrawerArt }
+  ]
+});
+
 /* ---------- Étagère ---------- */
 var shelf = document.getElementById('shelf');
 STORIES.forEach(function (s, i) {
@@ -2277,7 +2443,7 @@ var PRONO = {
   'Erevan': 'Érévane', 'Ebla': 'Ébla', 'Omeyyades': 'Omèyades', 'Ryad': 'Riade', 'Mohammad': 'Mohamade',
   'Canberra': 'Canbèra', 'Sydney': 'Sydney', 'Hobart': 'Hobare', 'Wellington': 'Ouéline-tonne', 'Auckland': 'Oque-lande', 'Nuku’alofa': 'Noukou alofa',
   'Funafuti': 'Founafouti', 'Tuvalu': 'Touvalou', 'Suva': 'Souva', 'Port Moresby': 'Pore Morèzebi', 'Nauru': 'Noru', 'Yaren': 'Yarène', 'Vanuatu': 'Vanouatou',
-  'Let’s go': 'Lètse go', 'fish and chips': 'fiche ènd tchipse', 'OK': 'Oké', 'Wow': 'Woo'
+  'Isaac Newton': 'Izak Nioutone', 'Let’s go': 'Lètse go', 'fish and chips': 'fiche ènd tchipse', 'OK': 'Oké', 'Wow': 'Woo'
 };
 function spoken(text) {
   var keys = Object.keys(PRONO);
