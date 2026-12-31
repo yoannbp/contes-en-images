@@ -19,7 +19,7 @@ et des dessins SVG apparaissent au fil de la narration. Projet personnel de Paul
    Chaque `it(...)` est un élément qui « surgit » à son tour (ordre d'apparition = ordre dans le tableau).
 2. **Drapeaux** : objet `FL` (`FL.code = [largeur, hauteur, svg]`), `flagArt`, `flagScene`, `flagSceneA`, `flagTile`.
 3. **Histoires** (titres numérotés : « 1. Europe » … « 7. Antarctique ») : tableau `STORIES` (3 contes d'origine), puis un bloc par voyage qui s'insère avec
-   `STORIES.unshift(...)` / `STORIES.splice(i, 0, ...)`. Ordre final affiché : Europe, Afrique, Asie, Amérique du Nord, Amérique du Sud, Océanie, Antarctique, « 1. Gravité et magnétisme » (histoire de science, texte de Paul, 3 Super Robots : Roméo, Emma, Arthur ; cases : aimant, parc, pommier, tableau), puis les 3 contes.
+   `STORIES.unshift(...)` / `STORIES.splice(i, 0, ...)`. Ordre final affiché : Europe, Afrique, Asie, Amérique du Nord, Amérique du Sud, Océanie, Antarctique, « 1. Gravité et magnétisme » et « 2. La lumière » (histoires de science, texte de Paul, 3 Super Robots : Roméo, Emma, Arthur ; cases : aimant/parc/pommier/tableau, puis Soleil/orage/ampoule/tableau), puis les 3 contes.
 4. **Étagère** : construit les cartes (durée estimée = nombre de caractères / 14).
 5. **Lecteur** : `openStory`, `start`, synthèse vocale du navigateur (`speechSynthesis`, voix française de l'appareil), bande de cases en bas.
 
@@ -85,6 +85,7 @@ STORIES.splice(3, 0, {
   Crédits après « Fin » (texte de Paul) : « Crédits, voix de Paul. Vous avez écouté les 7 continents. » (écran avec les 7 continents).
 - Gravité et magnétisme : erreurs de fait corrigées à la demande de Paul (aimant + fer, années 1600, surfaces peu lisses, « attire les autres objets ») ; pas de « Fin » dans le texte de Paul (histoire finie sur la pomme dans le tiroir).
   Corrections d’orthographe faites : s’appelle, aide-moi, sauve-nous, connectez-vous, plaît, quelques, côté, est-ce que, accords des pluriels.
+- La lumière : aucune erreur de fait repérée (8 minutes ≈ 8 min 20 s) ; pas de « Fin » dans le texte de Paul. Orthographe corrigée : connectez-vous, savez-vous, « qu’on était », « une ampoule », « qu’Emma », est-ce que, « capteurs de température ».
 - Hauteurs vérifiées en nov. 2026 : Mont-Blanc 4 807 m, tour Eiffel 330 m.
 
 ## Hébergement

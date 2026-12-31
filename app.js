@@ -2326,6 +2326,101 @@ STORIES.splice(7, 0, {
   ]
 });
 
+/* ---------- Histoire : la lumière ---------- */
+function lumCoverArt() {
+  var rays = '';
+  for (var k = 0; k < 9; k++) rays += '<path d="M200 150 L' + (200 + 150 * Math.cos(k * Math.PI / 4.5 - 3.3)).toFixed(1) + ' ' + (150 + 150 * Math.sin(k * Math.PI / 4.5 - 3.3)).toFixed(1) + '" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/>';
+  return scene('Un bouton pour allumer la lumière sur un mur violet clair', grad('#E2D0F6', '#CDB4EC'), [
+    it('<path d="M0 262 H400" stroke="#B79AE0" stroke-width="10"/>' + rays),
+    it('<rect x="132" y="52" width="136" height="196" rx="22" fill="#fff" stroke="#14284B" stroke-width="5"/><circle cx="200" cy="68" r="5" fill="#B9C3D0" stroke="#14284B" stroke-width="2"/><circle cx="200" cy="232" r="5" fill="#B9C3D0" stroke="#14284B" stroke-width="2"/>'),
+    it('<rect x="160" y="88" width="80" height="104" rx="14" fill="#F4F6FA" stroke="#14284B" stroke-width="4"/><rect x="166" y="94" width="68" height="46" rx="10" fill="#FFD23F" stroke="#14284B" stroke-width="3"/><path d="M176 104 H224" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M172 164 H228" stroke="#DCE3EC" stroke-width="6" stroke-linecap="round"/>'),
+    stars([[60, 70, 3], [340, 60, 3], [330, 210, 2.5], [70, 200, 2.5]])
+  ]);
+}
+function lumByeArt() {
+  return scene('Les enfants sont partis de la classe', grad('#E9DAF8', '#D5C0F0'), [
+    it('<rect y="236" width="400" height="64" fill="#CBB1E8"/><rect x="40" y="28" width="320" height="84" rx="8" fill="#2F6B4F" stroke="#8A5A2B" stroke-width="7"/>' + label(200, 82, 'Les enfants sont partis', 26, '#fff')),
+    it('<rect x="40" y="170" width="70" height="8" fill="#8A5A2B"/><rect x="290" y="170" width="70" height="8" fill="#8A5A2B"/><path d="M52 178 V228 M98 178 V228 M302 178 V228 M348 178 V228" stroke="#8A5A2B" stroke-width="5"/>'),
+    it(robot(110, 270, .85, RC.r, 'up') + robot(200, 270, .85, RC.e, 'side') + robot(290, 270, .85, RC.a, 'up'))
+  ]);
+}
+function bulb(x, y, s, on) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + (on ? '<circle r="84" fill="#FFF1B8" opacity=".35"/><circle r="64" fill="#FFF1B8" opacity=".45"/>' : '') +
+    '<path d="M-26 34 Q-52 4 -46 -26 Q-40 -62 0 -62 Q40 -62 46 -26 Q52 4 26 34Z" fill="' + (on ? '#FFE066' : '#E8EEF5') + '" stroke="#14284B" stroke-width="4"/>' +
+    '<path d="M-10 34 V-6 L0 6 L10 -6 V34" fill="none" stroke="#E08E00" stroke-width="3"/><path d="M-24 -30 Q-20 -48 -4 -52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>' +
+    '<rect x="-26" y="34" width="52" height="12" fill="#B9C3D0" stroke="#14284B" stroke-width="3"/><rect x="-22" y="46" width="44" height="12" fill="#9AA6B5" stroke="#14284B" stroke-width="3"/><rect x="-14" y="58" width="28" height="10" rx="4" fill="#47608A" stroke="#14284B" stroke-width="3"/></g>';
+}
+function lumReadyArt() {
+  return scene('Les robots se préparent : bouclier de chaleur', grad('#E9DAF8', '#D5C0F0'), [
+    it(bulb(200, 108, .9, true)),
+    it(robot(90, 276, .8, RC.r, 'up') + robot(200, 276, .8, RC.e, 'up') + robot(310, 276, .8, RC.a, 'up')),
+    it('<g fill="#FF9F1C" fill-opacity=".22" stroke="#FF9F1C" stroke-width="3"><circle cx="90" cy="226" r="58"/><circle cx="200" cy="226" r="58"/><circle cx="310" cy="226" r="58"/></g>'),
+    it(label(200, 40, 'Bouclier de chaleur !', 26))
+  ]);
+}
+function lumSunArt() {
+  return scene('Les robots sur le Soleil, la Terre vue d’en haut', grad('#0B1233', '#3B2A7A'), [
+    stars([[40, 40, 3], [120, 90, 2.5], [260, 40, 3], [180, 24, 2.5]]),
+    it('<circle cx="200" cy="330" r="160" fill="#FFB02E" opacity=".35"/><circle cx="200" cy="330" r="146" fill="#FF8A00"/><circle cx="150" cy="212" r="12" fill="#FFB02E"/><circle cx="260" cy="226" r="16" fill="#FFB02E"/><circle cx="210" cy="250" r="9" fill="#FFB02E"/>'),
+    it(robot(120, 198, .62, RC.r, 'up') + robot(200, 190, .62, RC.e, 'up') + robot(280, 198, .62, RC.a, 'up')),
+    it('<path d="M236 160 Q300 110 332 74" fill="none" stroke="#FFE066" stroke-width="4" stroke-dasharray="8 8"/><circle cx="346" cy="58" r="24" fill="#4D96FF" stroke="#fff" stroke-width="2"/><path d="M334 50 q10 -8 18 2 q-2 10 -12 10Z M342 68 q8 -2 10 6" fill="#6DBB5A"/>'),
+    it(pill(316, 112, 92, '8 minutes', 18))
+  ]);
+}
+function lumStormArt() {
+  return scene('Un orage : l’éclair puis le tonnerre', grad('#2B3A67', '#6A7BA8'), [
+    it('<g fill="#8E9BB8"><circle cx="90" cy="70" r="34"/><circle cx="140" cy="56" r="42"/><circle cx="196" cy="70" r="34"/><circle cx="270" cy="62" r="38"/><circle cx="324" cy="76" r="30"/><rect x="60" y="70" width="290" height="36"/></g>'),
+    it('<path d="M210 100 L170 170 L204 170 L176 240 L246 150 L210 150 L236 100Z" fill="#FFE066" stroke="#14284B" stroke-width="3" stroke-linejoin="round"/>'),
+    it('<g stroke="#BFD6FF" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M70 130 l-8 22 M110 140 l-8 22 M300 130 l-8 22 M340 150 l-8 22 M280 180 l-8 22 M110 190 l-8 22"/></g>'),
+    it(robot(60, 288, .6, RC.r, 'side') + robot(340, 288, .6, RC.a, 'up')),
+    it(label(100, 120, 'Éclair !', 26, '#FFE066') + label(310, 214, 'Tonnerre…', 24, '#fff'))
+  ]);
+}
+function lumBulbArt() {
+  return scene('Une ampoule qui fabrique de la lumière électrique', grad('#E9DAF8', '#D5C0F0'), [
+    it('<rect y="240" width="400" height="60" fill="#CBB1E8"/>'),
+    it(bulb(200, 132, 1.1, true)),
+    it(robot(70, 272, .8, RC.r, 'up') + robot(330, 272, .8, RC.a, 'up')),
+    it(label(200, 40, 'Lumière électrique', 26))
+  ]);
+}
+function lumDeskArt() {
+  return scene('Un éclair 3D sur le bureau', grad('#E9DAF8', '#D5C0F0'), [
+    it('<rect x="40" y="170" width="320" height="26" rx="6" fill="#8A5A2B" stroke="#14284B" stroke-width="3"/><path d="M62 196 V268 M338 196 V268" stroke="#8A5A2B" stroke-width="10"/>'),
+    it('<path d="M212 80 L176 136 L204 136 L182 176 L240 116 L212 116 L234 80Z" fill="#FFE066" stroke="#14284B" stroke-width="3" stroke-linejoin="round"/>'),
+    it(robot(80, 270, .75, RC.r, 'side') + robot(320, 270, .75, RC.a, 'side')),
+    it(label(300, 90, '3D ?', 40, '#E63946'))
+  ]);
+}
+function lumTile(kind) {
+  return function () {
+    var inner = kind === 0 ? '<circle cx="200" cy="150" r="90" fill="#FF8A00" stroke="#14284B" stroke-width="5"/><g stroke="#FFB02E" stroke-width="10" stroke-linecap="round"><path d="M200 22 V40 M200 260 V278 M72 150 H90 M310 150 H328 M110 60 L122 72 M290 60 L278 72 M110 240 L122 228 M290 240 L278 228"/></g>'
+      : kind === 1 ? '<g fill="#8E9BB8"><circle cx="130" cy="110" r="38"/><circle cx="190" cy="92" r="48"/><circle cx="260" cy="112" r="38"/><rect x="100" y="112" width="190" height="38"/></g><path d="M210 140 L174 206 L204 206 L184 262 L244 188 L214 188 L236 140Z" fill="#FFE066" stroke="#14284B" stroke-width="4" stroke-linejoin="round"/>'
+      : kind === 2 ? bulb(200, 130, 1.5, true) : '';
+    if (kind === 3) return gravTile(3)();
+    return '<svg viewBox="0 0 400 300" role="img" aria-label="' + ['Le Soleil', 'Un orage', 'Une ampoule'][kind] + '"><rect width="400" height="300" fill="' + (kind === 1 ? '#6A7BA8' : kind === 0 ? '#FFE9B0' : '#E9DAF8') + '"/>' + inner + '</svg>';
+  };
+}
+
+STORIES.splice(8, 0, {
+  title: '2. La lumière', coverArt: lumCoverArt, mark: '?',
+  tiles: [lumTile(0), lumTile(1), lumTile(2), lumTile(3)],
+  scenes: [
+    { tile: -1, text: 'Au revoir les enfants ! Demain, on va continuer à explorer la science et se pencher sur la lumière. Allez-y ! Oh, non… Bah, il y a quoi ? Arthur va encore sauter de joie ! Salut les copains ! Oh… Les enfants sont partis !', art: lumByeArt },
+    { tile: -1, text: 'On va apprendre quoi, ce soir ? La… lumière ! Oh, yes, yes, yes ! J’adore la lumière ! Super Robots, connectez-vous ! Oh, et désactivez vos capteurs de température et activez le mode « bouclier de chaleur » !', art: lumReadyArt },
+
+    { tile: 0, text: 'Hein ! Mais, pourquoi désactiver les capteurs de température ? Oh ! J’avais pas réalisé qu’on était assis sur le Soleil ! Vite ! Activez le mode « vol stationnaire » ! Hé, la Terre est cool, vue d’ici ! Savez-vous que la lumière est la chose qui va le plus vite dans l’Univers ? Non ! La lumière produite par le Soleil va à la Terre en 8 minutes ! Le Soleil est une étoile.', art: lumSunArt },
+    { tile: 0, text: 'Roméo, télécharge ces dernières infos sur le réseau et je vais vous amener autre part. Info numéro 1 : La lumière est la chose qui va le plus vite dans l’espace. Info numéro 2 : Le Soleil est une étoile. Il produit de la lumière. Info numéro 3 : La lumière produite par le Soleil atteint la Terre en 8 minutes. Super Robots, connectez-vous !', art: gravBoardArt(['1. La lumière va très vite', '2. Le Soleil : une étoile, de la lumière', '3. Soleil → Terre : 8 minutes']) },
+
+    { tile: 1, text: 'Broum ! Oh ! Un orage ! Je déteste l’orage ! Moi, j’adore ! Respire profondément… Ah, euheu, ah, euheu ! Pourquoi on est là ? Savez-vous que lors d’un orage, comme la lumière va plus vite que le son, on voit l’éclair puis le tonnerre. Let’s go !', art: lumStormArt },
+
+    { tile: 2, text: 'On est dans… une maison ? Oh ! Une ampoule ! Cette ampoule fabrique de la lumière électrique. Savez-vous que les humains utilisent tous les jours la lumière ? Non ! Rentrons en classe, les enfants vont bientôt arriver ! Super Robots, connectez-vous !', art: lumBulbArt },
+
+    { tile: 3, text: 'Arthur, télécharge ces dernières infos sur le réseau pendant qu’Emma et moi écrivons toutes les infos au tableau ? Sans problème ! Info numéro 1 : Lors d’un orage, vu que la lumière voyage plus vite que le son, on voit d’abord l’éclair puis après le tonnerre. Info numéro 2 : Une ampoule fabrique de la lumière pour éclairer les humains. Info numéro 3 : Les humains utilisent tous les jours la lumière.', art: gravBoardArt(['1. Orage : l’éclair, puis le tonnerre', '2. Ampoule : de la lumière pour éclairer', '3. Les humains : lumière tous les jours']) },
+    { tile: 3, text: 'Les enfants sont là ! Bonjour les enfants ! Mais… le tableau est déjà plein ! Les enfants, est-ce que c’est un éclair 3D sur mon bureau ?', art: lumDeskArt }
+  ]
+});
+
 /* ---------- Étagère ---------- */
 var shelf = document.getElementById('shelf');
 STORIES.forEach(function (s, i) {
@@ -2443,7 +2538,7 @@ var PRONO = {
   'Erevan': 'Érévane', 'Ebla': 'Ébla', 'Omeyyades': 'Omèyades', 'Ryad': 'Riade', 'Mohammad': 'Mohamade',
   'Canberra': 'Canbèra', 'Sydney': 'Sydney', 'Hobart': 'Hobare', 'Wellington': 'Ouéline-tonne', 'Auckland': 'Oque-lande', 'Nuku’alofa': 'Noukou alofa',
   'Funafuti': 'Founafouti', 'Tuvalu': 'Touvalou', 'Suva': 'Souva', 'Port Moresby': 'Pore Morèzebi', 'Nauru': 'Noru', 'Yaren': 'Yarène', 'Vanuatu': 'Vanouatou',
-  'Isaac Newton': 'Izak Nioutone', 'Let’s go': 'Lètse go', 'fish and chips': 'fiche ènd tchipse', 'OK': 'Oké', 'Wow': 'Woo'
+  'yes': 'yèce', 'Isaac Newton': 'Izak Nioutone', 'Let’s go': 'Lètse go', 'fish and chips': 'fiche ènd tchipse', 'OK': 'Oké', 'Wow': 'Woo'
 };
 function spoken(text) {
   var keys = Object.keys(PRONO);
