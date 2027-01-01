@@ -86,7 +86,7 @@ STORIES.splice(3, 0, {
 - Gravité et magnétisme : erreurs de fait corrigées à la demande de Paul (aimant + fer, années 1600, surfaces peu lisses, « attire les autres objets ») ; pas de « Fin » dans le texte de Paul (histoire finie sur la pomme dans le tiroir).
   Corrections d’orthographe faites : s’appelle, aide-moi, sauve-nous, connectez-vous, plaît, quelques, côté, est-ce que, accords des pluriels.
 - La lumière : aucune erreur de fait repérée (8 minutes ≈ 8 min 20 s) ; pas de « Fin » dans le texte de Paul. Orthographe corrigée : connectez-vous, savez-vous, « qu’on était », « une ampoule », « qu’Emma », est-ce que, « capteurs de température ».
-- L’électricité : « Tout est composé d’atomes : l’espace, les gens, les paysages… Dont l’électricité » (inexact : l’espace vide n’est pas fait d’atomes, et l’électricité est un mouvement d’électrons, pas un ensemble d’atomes) — non corrigé, à voir avec Paul ; pas de « Fin ».
+- L’électricité : erreur de fait corrigée à la demande de Paul (« Presque tout est composé d’atomes… Et l’électricité, ce sont des électrons qui se déplacent ! ») ; pas de « Fin ».
   Orthographe corrigée : connectez-vous, savez-vous, suivez-moi, à côté, tous les jours, où, « qu’Arthur et moi, on écrit », jusqu’à, est-ce que, « les gens, bref, tout ».
 - Hauteurs vérifiées en nov. 2026 : Mont-Blanc 4 807 m, tour Eiffel 330 m.
 
