@@ -2421,6 +2421,89 @@ STORIES.splice(8, 0, {
   ]
 });
 
+/* ---------- Histoire : l'électricité ---------- */
+function eleCoverArt() {
+  return scene('Une ampoule électrique allumée sur une table', grad('#CFE8FA', '#F4FAFF'), [
+    it('<rect width="400" height="206" fill="#F2F8FD"/><path d="M30 40 H120 M280 70 H370" stroke="#D3E6F3" stroke-width="10" stroke-linecap="round"/>'),
+    it(tableBg()),
+    it('<ellipse cx="200" cy="214" rx="74" ry="9" fill="#14284B" opacity=".2"/>'),
+    it(bulb(200, 124, 1.35, true)),
+    stars([[60, 60, 3], [340, 50, 3], [330, 150, 2.5], [70, 150, 2.5]])
+  ]);
+}
+function eleIntroArt() {
+  return scene('Emma adore l’électricité', grad('#E9DAF8', '#D5C0F0'), [
+    it(pill(200, 58, 290, 'L’électricité !', 32)),
+    it('<path d="M210 84 L176 146 L204 146 L184 198 L238 128 L212 128 L230 84Z" fill="#FFE066" stroke="#14284B" stroke-width="3" stroke-linejoin="round"/>'),
+    it(robot(90, 276, 1, RC.r, 'side') + robot(200, 276, 1, RC.e, 'up') + robot(310, 276, 1, RC.a, 'side')),
+    it(label(90, 132, 'Youpi !', 22, '#4D96FF').replace('x="90"', 'x="320"'))
+  ]);
+}
+function eleAtomArt() {
+  var orb = '', el = '';
+  [[0, 0], [60, 1], [120, 2]].forEach(function (o) {
+    orb += '<ellipse cx="200" cy="130" rx="96" ry="34" fill="none" stroke="#14284B" stroke-width="3" transform="rotate(' + o[0] + ' 200 130)"/>';
+  });
+  [[296, 130], [152, 47], [152, 213]].forEach(function (p) {
+    el += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="#4D96FF" stroke="#14284B" stroke-width="2.5"/>';
+  });
+  return scene('Un atome : neutrons, protons et électrons', grad('#CFE8FA', '#F4FAFF'), [
+    it(orb),
+    it('<circle cx="190" cy="124" r="13" fill="#E63946" stroke="#14284B" stroke-width="2.5"/><circle cx="212" cy="122" r="13" fill="#B9C3D0" stroke="#14284B" stroke-width="2.5"/><circle cx="200" cy="142" r="13" fill="#E63946" stroke="#14284B" stroke-width="2.5"/><circle cx="204" cy="110" r="13" fill="#B9C3D0" stroke="#14284B" stroke-width="2.5"/>'),
+    it(el),
+    it(label(90, 40, 'Un atome', 28)),
+    it(robot(60, 292, .5, RC.r, 'up') + robot(200, 292, .5, RC.e, 'up') + robot(340, 292, .5, RC.a, 'up'))
+  ]);
+}
+function eleStormArt() {
+  return lumStormArt().replace('Éclair !', 'Électricité !').replace('Tonnerre…', '');
+}
+function eleTrainArt() {
+  return scene('Un chemin de fer en jouet, un isolant et un conducteur', grad('#FFF3DC', '#FFE9C7'), [
+    it('<rect y="230" width="400" height="70" fill="#D9B98C"/><path d="M0 262 H400" stroke="#8A5A2B" stroke-width="6"/><path d="M20 250 V276 M70 250 V276 M120 250 V276 M170 250 V276 M220 250 V276 M270 250 V276 M320 250 V276 M370 250 V276" stroke="#8A5A2B" stroke-width="8"/>'),
+    it('<rect x="90" y="190" width="130" height="50" rx="8" fill="#E63946" stroke="#14284B" stroke-width="4"/><rect x="190" y="160" width="60" height="80" rx="8" fill="#4D96FF" stroke="#14284B" stroke-width="4"/><circle cx="120" cy="246" r="14" fill="#47608A" stroke="#14284B" stroke-width="3"/><circle cx="190" cy="246" r="14" fill="#47608A" stroke="#14284B" stroke-width="3"/><circle cx="240" cy="246" r="14" fill="#47608A" stroke="#14284B" stroke-width="3"/>'),
+    it('<rect x="28" y="86" width="104" height="46" rx="14" fill="#2B2B33" stroke="#14284B" stroke-width="3"/>' + label(80, 116, 'caoutchouc', 17, '#fff') + label(80, 80, 'isolant', 20, '#E63946')),
+    it('<path d="M250 110 Q280 70 310 110 T372 110" fill="none" stroke="#D2691E" stroke-width="10" stroke-linecap="round"/>' + label(312, 150, 'cuivre', 17, '#14284B') + label(312, 66, 'conducteur', 20, '#2FA84F')),
+    it(robot(40, 296, .45, RC.r, 'up'))
+  ]);
+}
+function eleDeskArt() {
+  return scene('Une ampoule électrique sur le bureau', grad('#E9DAF8', '#D5C0F0'), [
+    it('<rect x="40" y="190" width="320" height="26" rx="6" fill="#8A5A2B" stroke="#14284B" stroke-width="3"/><path d="M62 216 V280 M338 216 V280" stroke="#8A5A2B" stroke-width="10"/>'),
+    it(bulb(200, 120, .95, true)),
+    it(robot(80, 290, .6, RC.r, 'side') + robot(320, 290, .6, RC.a, 'side')),
+    it(label(300, 80, '?', 60, '#E63946'))
+  ]);
+}
+function eleTile(kind) {
+  return function () {
+    if (kind === 1) return lumTile(1)();
+    if (kind === 3) return gravTile(3)();
+    var inner = kind === 0 ? '<ellipse cx="200" cy="150" rx="110" ry="38" fill="none" stroke="#14284B" stroke-width="4"/><ellipse cx="200" cy="150" rx="110" ry="38" fill="none" stroke="#14284B" stroke-width="4" transform="rotate(60 200 150)"/><ellipse cx="200" cy="150" rx="110" ry="38" fill="none" stroke="#14284B" stroke-width="4" transform="rotate(120 200 150)"/><circle cx="200" cy="150" r="24" fill="#E63946" stroke="#14284B" stroke-width="3"/><circle cx="310" cy="150" r="11" fill="#4D96FF" stroke="#14284B" stroke-width="3"/>'
+      : '<rect y="220" width="400" height="80" fill="#D9B98C"/><path d="M0 252 H400" stroke="#8A5A2B" stroke-width="7"/><rect x="90" y="150" width="140" height="62" rx="10" fill="#E63946" stroke="#14284B" stroke-width="4"/><rect x="200" y="112" width="70" height="100" rx="10" fill="#4D96FF" stroke="#14284B" stroke-width="4"/><circle cx="125" cy="222" r="18" fill="#47608A" stroke="#14284B" stroke-width="3"/><circle cx="200" cy="222" r="18" fill="#47608A" stroke="#14284B" stroke-width="3"/><circle cx="255" cy="222" r="18" fill="#47608A" stroke="#14284B" stroke-width="3"/>';
+    return '<svg viewBox="0 0 400 300" role="img" aria-label="' + ['Un atome', '', 'Un train en jouet'][kind] + '"><rect width="400" height="300" fill="#DCEBFA"/>' + inner + '</svg>';
+  };
+}
+
+STORIES.splice(9, 0, {
+  title: '3. L’électricité', coverArt: eleCoverArt, mark: '?',
+  tiles: [eleTile(0), eleTile(1), eleTile(2), eleTile(3)],
+  scenes: [
+    { tile: -1, text: 'Les enfants, ne partez pas si vite ! Demain on sera toujours sur la science et nous étudierons l’électricité. À demain ! Youpi ! Pourquoi youpi ? Arthur… tu sais bien qu’Emma adore l’électricité ! Ah bon ? Absolument ! Super Robots, connectez-vous !', art: eleIntroArt },
+
+    { tile: 0, text: 'On est où, Emma ? Roméo, on est à côté d’un atome. Un atome est composé de neutrons, de protons et d’électrons. Tout est composé d’atomes : l’espace, les gens, les paysages, bref tout ! Dont l’électricité ! Exactement, Arthur ! Les humains utilisent tous les jours l’électricité sans s’en apercevoir. Je vais télécharger tout ça sur le réseau et je vous emmène voir quelque chose.', art: eleAtomArt },
+    { tile: 0, text: 'Info numéro 1 : Un atome est composé de neutrons, de protons et d’électrons. Info numéro 2 : Tout est composé d’atomes : l’espace, les gens, bref, tout ! Info numéro 3 : Les humains utilisent tous les jours l’électricité sans s’en apercevoir. Super Robots, connectez-vous !', art: gravBoardArt(['1. Atome : neutrons, protons, électrons', '2. Tout est composé d’atomes', '3. Électricité : tous les jours']) },
+
+    { tile: 1, text: 'Oh ! Un orage ! Savez-vous qu’un orage produit de l’électricité. C’est trop cool ! Connectez-vous !', art: eleStormArt },
+    { tile: 1, text: 'On est dans une… maison ! Mais pourquoi ? Suivez-moi. Oh ! Une ampoule ! Savez-vous que les ampoules produisent de la lumière ? Non ! Super Robots, connectez-vous !', art: lumBulbArt },
+
+    { tile: 2, text: 'On est où ? Dans une autre maison ! Un chemin de fer en jouet ! Parlons des conducteurs et des isolants. Les isolants, comme le caoutchouc, ne laissent pas passer l’électricité. Les conducteurs, comme le cuivre, laissent passer l’électricité. Rentrons vite en classe !', art: eleTrainArt },
+
+    { tile: 3, text: 'On est arrivés. Roméo, télécharge ces dernières infos sur le réseau pendant qu’Arthur et moi, on écrit tout ce que l’on a recueilli jusqu’à maintenant ? C’est comme si c’était fait ! Info numéro 1 : Un orage produit de l’électricité. Info numéro 2 : Une ampoule fabrique de la lumière électrique. Info numéro 3 : Les isolants, comme le caoutchouc, ne laissent pas passer l’électricité. Les conducteurs, comme le cuivre, laissent passer l’électricité.', art: gravBoardArt(['1. Un orage produit de l’électricité', '2. Ampoule : lumière électrique', '3. Isolants et conducteurs (cuivre)']) },
+    { tile: 3, text: 'Les enfants sont là ! Bonjour les enfants ! Vous avez fait des recherches sur l’électricité ? Oh, mais… quelqu’un a déjà tout écrit ! Les enfants… Est-ce que c’est une ampoule électrique sur mon bureau ?', art: eleDeskArt }
+  ]
+});
+
 /* ---------- Étagère ---------- */
 var shelf = document.getElementById('shelf');
 STORIES.forEach(function (s, i) {
