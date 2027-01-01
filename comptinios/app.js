@@ -120,12 +120,31 @@ function boatArt() {
     '<path d="M0 270 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>' +
   '</svg>';
 }
+function houseArt() {
+  var bg = 'hb' + (++gid);
+  return '<svg viewBox="0 0 400 300" role="img" aria-label="Une petite maison avec un jardin">' +
+    '<defs><linearGradient id="' + bg + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE8FF"/><stop offset="1" stop-color="#EAF8D7"/></linearGradient></defs>' +
+    '<rect width="400" height="300" fill="url(#' + bg + ')"/>' +
+    '<circle cx="334" cy="54" r="38" fill="#FFD23F" opacity=".25"/><circle cx="334" cy="54" r="25" fill="#FFD23F"/>' +
+    '<g fill="#fff" opacity=".92"><circle cx="60" cy="52" r="15"/><circle cx="82" cy="44" r="19"/><circle cx="108" cy="54" r="13"/><rect x="46" y="54" width="74" height="13" rx="6"/></g>' +
+    '<path d="M0 232 Q100 210 200 228 T400 220 V300 H0Z" fill="#6DBB5A"/><path d="M0 262 Q120 244 230 260 T400 254 V300 H0Z" fill="#4FA84A"/>' +
+    '<rect x="258" y="56" width="24" height="56" fill="#B5523B" stroke="#14284B" stroke-width="4"/><path d="M270 44 q-6 -14 6 -22 q-10 -4 -2 -16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>' +
+    '<rect x="98" y="120" width="204" height="120" fill="#FFE2A8" stroke="#14284B" stroke-width="5"/>' +
+    '<path d="M80 124 L200 50 L320 124Z" fill="#E4572E" stroke="#14284B" stroke-width="5" stroke-linejoin="round"/>' +
+    '<rect x="176" y="170" width="48" height="70" rx="6" fill="#8A5A2B" stroke="#14284B" stroke-width="4"/><circle cx="212" cy="206" r="4" fill="#FFD23F"/>' +
+    '<rect x="118" y="146" width="44" height="40" fill="#CFEFFF" stroke="#14284B" stroke-width="4"/><path d="M140 146 V186 M118 166 H162" stroke="#14284B" stroke-width="3"/>' +
+    '<rect x="238" y="146" width="44" height="40" fill="#CFEFFF" stroke="#14284B" stroke-width="4"/><path d="M260 146 V186 M238 166 H282" stroke="#14284B" stroke-width="3"/>' +
+    '<circle cx="200" cy="108" r="14" fill="#CFEFFF" stroke="#14284B" stroke-width="4"/>' +
+    '<g><circle cx="56" cy="252" r="8" fill="#FF6B9E"/><circle cx="76" cy="258" r="8" fill="#FFD23F"/><circle cx="340" cy="254" r="8" fill="#FF6B9E"/><circle cx="360" cy="260" r="8" fill="#FFD23F"/><path d="M56 260 V276 M76 266 V280 M340 262 V278 M360 268 V282" stroke="#3C9A4A" stroke-width="4"/></g>' +
+  '</svg>';
+}
 var COMPTINES = [
   { title: 'Ah ! les crocodiles', uri: 'spotify:track:5jjltOC5Jzto54fcojObdK', art: crocArt },
   { title: 'Ah ! vous dirai-je, maman', uri: 'spotify:track:79dF82cCKxxrO7I05CykxP', art: candyArt },
   { title: 'À la claire fontaine', uri: 'spotify:track:4aDwh1E15pW1nXRxbvXqHY', art: nightingaleArt },
   { title: 'Promenons-nous dans les bois', uri: 'spotify:track:5TdhU3fiZbC247YwqFTlAQ', art: wolfArt },
-  { title: 'Il était un petit navire', uri: 'spotify:track:6N5BlSQmZqSbHO1pZHannY', art: boatArt }
+  { title: 'Il était un petit navire', uri: 'spotify:track:6N5BlSQmZqSbHO1pZHannY', art: boatArt },
+  { title: 'Pirouette, cacahuète', uri: 'spotify:track:5AeHE6rUHab63SHR5w6Xme', art: houseArt }
 ];
 
 var $ = function (id) { return document.getElementById(id); };
