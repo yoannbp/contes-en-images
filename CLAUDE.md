@@ -19,7 +19,7 @@ et des dessins SVG apparaissent au fil de la narration. Projet personnel de Paul
    Chaque `it(...)` est un élément qui « surgit » à son tour (ordre d'apparition = ordre dans le tableau).
 2. **Drapeaux** : objet `FL` (`FL.code = [largeur, hauteur, svg]`), `flagArt`, `flagScene`, `flagSceneA`, `flagTile`.
 3. **Histoires** (titres numérotés : « 1. Europe » … « 7. Antarctique ») : tableau `STORIES` (3 contes d'origine), puis un bloc par voyage qui s'insère avec
-   `STORIES.unshift(...)` / `STORIES.splice(i, 0, ...)`. Ordre final affiché : Europe, Afrique, Asie, Amérique du Nord, Amérique du Sud, Océanie, Antarctique, « 1. Gravité et magnétisme », « 2. La lumière » et « 3. L’électricité » (histoires de science, texte de Paul, 3 Super Robots : Roméo, Emma, Arthur ; cases : aimant/parc/pommier/tableau, puis Soleil/orage/ampoule/tableau, puis atome/orage/train/tableau), puis les 3 contes.
+   `STORIES.unshift(...)` / `STORIES.splice(i, 0, ...)`. Ordre final affiché : Europe, Afrique, Asie, Amérique du Nord, Amérique du Sud, Océanie, Antarctique, « 1. Gravité et magnétisme », « 2. La lumière » et « 3. L’électricité » et « 4. Le son » (histoires de science, texte de Paul, 3 Super Robots : Roméo, Emma, Arthur ; cases : aimant/parc/pommier/tableau, puis Soleil/orage/ampoule/tableau, puis atome/orage/train/tableau, puis timbale/violoncelle/oreille/tableau), puis les 3 contes.
 4. **Étagère** : construit les cartes (durée estimée = nombre de caractères / 14).
 5. **Lecteur** : `openStory`, `start`, synthèse vocale du navigateur (`speechSynthesis`, voix française de l'appareil), bande de cases en bas.
 
@@ -88,6 +88,8 @@ STORIES.splice(3, 0, {
 - La lumière : aucune erreur de fait repérée (8 minutes ≈ 8 min 20 s) ; pas de « Fin » dans le texte de Paul. Orthographe corrigée : connectez-vous, savez-vous, « qu’on était », « une ampoule », « qu’Emma », est-ce que, « capteurs de température ».
 - L’électricité : erreur de fait corrigée à la demande de Paul (« Presque tout est composé d’atomes… Et l’électricité, ce sont des électrons qui se déplacent ! ») ; pas de « Fin ».
   Orthographe corrigée : connectez-vous, savez-vous, suivez-moi, à côté, tous les jours, où, « qu’Arthur et moi, on écrit », jusqu’à, est-ce que, « les gens, bref, tout ».
+- Le son : « C’est le marteau, l’étrier et l’enclume » (l’ordre dans l’oreille est marteau, enclume, étrier ; le tableau de Paul le dit bien dans l’Info 2) — non corrigé ; pas de « Fin ».
+  Orthographe corrigée : y’en a, celles-là, « on frotte les 4 cordes du violoncelle », peux-tu, jusqu’à, « dernières infos ».
 - Hauteurs vérifiées en nov. 2026 : Mont-Blanc 4 807 m, tour Eiffel 330 m.
 
 ## Hébergement

@@ -2504,6 +2504,121 @@ STORIES.splice(9, 0, {
   ]
 });
 
+/* ---------- Histoire : le son ---------- */
+function cello(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    '<path d="M0 100 V128" stroke="#14284B" stroke-width="4" stroke-linecap="round"/>' +
+    '<rect x="-7" y="-150" width="14" height="150" rx="5" fill="#3B2412" stroke="#14284B" stroke-width="3"/>' +
+    '<path d="M-7 -150 Q-8 -176 0 -182 Q8 -176 7 -150Z" fill="#8A4B1F" stroke="#14284B" stroke-width="3"/><circle cx="0" cy="-184" r="9" fill="#8A4B1F" stroke="#14284B" stroke-width="3"/>' +
+    '<path d="M-14 -160 h-9 M14 -160 h9 M-14 -172 h-9 M14 -172 h9" stroke="#14284B" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M-44 -20 Q-54 -40 -38 -58 Q-22 -72 0 -72 Q22 -72 38 -58 Q54 -40 44 -20 Q34 -12 40 0 Q62 22 60 54 Q56 96 0 100 Q-56 96 -60 54 Q-62 22 -40 0 Q-34 -12 -44 -20Z" fill="#C7772F" stroke="#14284B" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M-38 -52 Q-26 -64 -6 -64" fill="none" stroke="#F0B26B" stroke-width="5" stroke-linecap="round" opacity=".8"/>' +
+    '<path d="M-26 -10 Q-34 6 -24 20 M26 -10 Q34 6 24 20" fill="none" stroke="#14284B" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M-3 -80 V60 M3 -80 V60" stroke="#E8E2D0" stroke-width="2"/><rect x="-18" y="42" width="36" height="6" rx="3" fill="#F0E6C8" stroke="#14284B" stroke-width="2"/>' +
+    '<rect x="-9" y="56" width="18" height="10" rx="3" fill="#3B2412"/></g>';
+}
+function bow(x, y, s, rot) {
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')"><path d="M-110 0 Q0 -22 110 0" fill="none" stroke="#8A4B1F" stroke-width="7" stroke-linecap="round"/><path d="M-110 6 Q0 -10 110 6" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><rect x="-118" y="-2" width="16" height="10" rx="3" fill="#14284B"/></g>';
+}
+function notes(list) {
+  return it(list.map(function (n) { return note(n[0], n[1], n[2]); }).join(''));
+}
+function sonCoverArt() {
+  return scene('Un violoncelle d’où sortent des notes de musique', grad('#FFE9C7', '#FFF6E6'), [
+    it('<rect y="262" width="400" height="38" fill="#D9B98C"/>'),
+    it(cello(170, 172, .88)),
+    it(bow(262, 190, .8, -68)),
+    notes([[290, 70, '#E63946'], [330, 110, '#4D96FF'], [300, 150, '#2FA84F'], [70, 90, '#FF9F1C'], [348, 52, '#9B5DE5'], [60, 150, '#E63946']]),
+    stars([[40, 40, 3], [110, 40, 2.5], [340, 200, 2.5]])
+  ]);
+}
+function sonIntroArt() {
+  return scene('Demain, le son : cela crée du bruit', grad('#CFE8FA', '#F4FAFF'), [
+    it(pill(200, 58, 230, 'Le son', 34)),
+    notes([[60, 100, '#E63946'], [340, 100, '#4D96FF'], [110, 140, '#2FA84F'], [290, 140, '#FF9F1C']]),
+    it('<g fill="none" stroke="#4D96FF" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M150 190 Q170 160 150 130"/><path d="M250 190 Q230 160 250 130"/><path d="M128 200 Q158 160 128 120"/><path d="M272 200 Q242 160 272 120"/></g>'),
+    it(robot(90, 276, 1, RC.r, 'up') + robot(200, 276, 1, RC.e, 'up') + robot(310, 276, 1, RC.a, 'up'))
+  ]);
+}
+function sonOrchestraArt() {
+  function timp(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-8 40 L-36 76 M8 40 L36 76" stroke="#14284B" stroke-width="6" stroke-linecap="round"/><path d="M-56 0 Q-56 50 0 56 Q56 50 56 0Z" fill="#D2691E" stroke="#14284B" stroke-width="4"/><ellipse cx="0" cy="0" rx="56" ry="14" fill="#F5E6C8" stroke="#14284B" stroke-width="4"/></g>';
+  }
+  return scene('Un orchestre et ses timbales', grad('#FFE3C2', '#FFF2E0'), [
+    it('<rect y="240" width="400" height="60" fill="#8A5A2B"/><path d="M0 240 H400" stroke="#14284B" stroke-width="4"/>'),
+    it(timp(110, 150, 1.05) + timp(270, 158, 1.05)),
+    it('<path d="M72 78 L104 120 M298 86 L270 126" stroke="#14284B" stroke-width="5" stroke-linecap="round"/><circle cx="68" cy="74" r="7" fill="#fff" stroke="#14284B" stroke-width="3"/><circle cx="302" cy="82" r="7" fill="#fff" stroke="#14284B" stroke-width="3"/>'),
+    notes([[190, 70, '#E63946'], [210, 110, '#4D96FF'], [176, 120, '#2FA84F']]),
+    it(label(200, 40, 'Les timbales', 28)),
+    it(robot(50, 292, .55, RC.r, 'up') + robot(200, 292, .55, RC.e, 'up') + robot(350, 292, .55, RC.a, 'up'))
+  ]);
+}
+function sonCelloArt() {
+  return scene('Un grand violoncelle et son archet', grad('#FFE9C7', '#FFF6E6'), [
+    it('<rect y="262" width="400" height="38" fill="#D9B98C"/>'),
+    it(cello(200, 156, .88)),
+    it(bow(110, 206, .7, -20)),
+    it(robot(46, 290, .55, RC.r, 'up') + robot(354, 290, .55, RC.a, 'up')),
+    notes([[300, 60, '#E63946'], [330, 110, '#4D96FF'], [80, 70, '#2FA84F']]),
+    it(label(300, 200, '4 cordes', 24))
+  ]);
+}
+function sonWavesArt() {
+  var arcs = '';
+  for (var k = 1; k <= 5; k++) arcs += '<path d="M' + (90 + k * 28) + ' ' + (150 - k * 16) + ' Q' + (110 + k * 36) + ' 150 ' + (90 + k * 28) + ' ' + (150 + k * 16) + '" fill="none" stroke="#4D96FF" stroke-width="5" stroke-linecap="round" opacity="' + (1 - k * .13) + '"/>';
+  return scene('Monsieur Stéphane, et le son qui voyage en ondes jusqu’à l’oreille', grad('#CFE8FA', '#F4FAFF'), [
+    it('<circle cx="60" cy="130" r="26" fill="#F0C9A0" stroke="#14284B" stroke-width="3"/><path d="M34 128 Q32 102 60 102 Q88 102 86 128 Q76 114 60 114 Q46 114 34 128Z" fill="#8A5A2B" stroke="#14284B" stroke-width="3"/><rect x="38" y="156" width="44" height="70" rx="12" fill="#4D96FF" stroke="#14284B" stroke-width="3"/><circle cx="52" cy="128" r="3" fill="#14284B"/><circle cx="68" cy="128" r="3" fill="#14284B"/><path d="M50 140 Q60 148 70 140" fill="none" stroke="#14284B" stroke-width="3" stroke-linecap="round"/>'),
+    it(pill(60, 254, 120, 'Stéphane', 20)),
+    it(arcs),
+    it('<path d="M338 100 Q372 100 372 140 Q372 176 344 182 Q326 186 332 210" fill="none" stroke="#14284B" stroke-width="9" stroke-linecap="round"/><path d="M344 126 Q358 128 358 146 Q358 162 346 162" fill="none" stroke="#14284B" stroke-width="6" stroke-linecap="round"/>'),
+    it(robot(200, 292, .5, RC.a, 'up')),
+    it(label(200, 40, 'Les ondes du son', 26))
+  ]);
+}
+function sonEarArt() {
+  return scene('Dans l’oreille : le tympan, les osselets et la cochlée', grad('#FFDCDC', '#FFF0F0'), [
+    it('<path d="M0 120 H120 V180 H0Z" fill="#F0B9A0" stroke="#14284B" stroke-width="4"/><path d="M120 110 V190" stroke="#14284B" stroke-width="7"/>' + label(60, 156, 'tympan', 20) ),
+    it('<rect x="132" y="120" width="26" height="60" rx="10" fill="#fff" stroke="#14284B" stroke-width="3"/><rect x="164" y="128" width="20" height="44" rx="8" fill="#fff" stroke="#14284B" stroke-width="3"/><rect x="190" y="132" width="16" height="36" rx="8" fill="#fff" stroke="#14284B" stroke-width="3"/>' + label(230, 90, 'marteau, enclume, étrier', 16)),
+    it('<path d="M300 150 m-50 0 a50 50 0 1 1 50 50 a36 36 0 1 1 -36 -36 a22 22 0 1 1 22 22" fill="none" stroke="#E63946" stroke-width="10" stroke-linecap="round"/>' + label(300, 262, 'cochlée', 22)),
+    it(robot(70, 292, .5, RC.r, 'up'))
+  ]);
+}
+function sonBowDeskArt() {
+  return scene('Un archet sur le bureau', grad('#E9DAF8', '#D5C0F0'), [
+    it('<rect x="40" y="190" width="320" height="26" rx="6" fill="#8A5A2B" stroke="#14284B" stroke-width="3"/><path d="M62 216 V280 M338 216 V280" stroke="#8A5A2B" stroke-width="10"/>'),
+    it(bow(200, 172, 1.1, -6)),
+    it(robot(80, 290, .6, RC.r, 'side') + robot(320, 290, .6, RC.a, 'side')),
+    it(label(300, 90, '?', 60, '#E63946'))
+  ]);
+}
+function sonTile(kind) {
+  return function () {
+    if (kind === 3) return gravTile(3)();
+    var inner = kind === 0 ? '<path d="M-56 0 Q-56 50 0 56 Q56 50 56 0Z" transform="translate(200 160) scale(1.8)" fill="#D2691E" stroke="#14284B" stroke-width="3"/><ellipse cx="200" cy="160" rx="101" ry="25" fill="#F5E6C8" stroke="#14284B" stroke-width="5"/>'
+      : kind === 1 ? cello(200, 170, .88)
+      : '<path d="M150 110 Q180 70 230 90 Q270 110 250 160 Q240 200 200 200 Q190 230 150 220" fill="none" stroke="#14284B" stroke-width="14" stroke-linecap="round"/><path d="M200 120 Q226 122 226 146 Q226 168 206 168" fill="none" stroke="#14284B" stroke-width="9" stroke-linecap="round"/>';
+    return '<svg viewBox="0 0 400 300" role="img" aria-label="' + ['Une timbale', 'Un violoncelle', 'Une oreille'][kind] + '"><rect width="400" height="300" fill="' + (kind === 2 ? '#FFDCDC' : '#FFE9C7') + '"/>' + inner + '</svg>';
+  };
+}
+
+STORIES.splice(10, 0, {
+  title: '4. Le son', coverArt: sonCoverArt, mark: '?',
+  tiles: [sonTile(0), sonTile(1), sonTile(2), sonTile(3)],
+  scenes: [
+    { tile: -1, text: 'Les enfants… demain on va encore explorer la science. Un indice de ce que l’on apprendra demain : cela crée du bruit. Au revoir ! On va étudier… le son ! Oh… le son ? Super Robots, connectez-vous !', art: sonIntroArt },
+
+    { tile: 0, text: 'Un orchestre ! J’aime les orchestres ! Tambours, violons, flûtes, trompettes, batteries… han, y’en a tellement ! Je veux vous montrer… celles-là ! Oh ! Des marmites ! Hi hi ! Ce sont les timbales ! On frappe dessus pour produire un son. Suivez-moi !', art: sonOrchestraArt },
+    { tile: 1, text: 'Oh ! Un violoncelle ! C’est grand, un violoncelle, dis donc ! On frotte les 4 cordes du violoncelle avec un archet. Super Robots, connectez-vous !', art: sonCelloArt },
+
+    { tile: 2, text: 'Oh ! C’est qui ce monsieur ? C’est un monsieur. Il s’appelle Stéphane. Le son se déplace sous forme d’ondes en vaguelettes. Ces vaguelettes voyagent jusque dans l’oreille. Arthur, peux-tu télécharger ces informations sur le réseau ? Oui !', art: sonWavesArt },
+    { tile: 2, text: 'Info numéro 1 : On frappe les timbales pour créer un son. Info numéro 2 : Le son se déplace sous forme d’onde en vaguelettes. Info numéro 3 : Ces vaguelettes voyagent jusqu’à l’oreille.', art: gravBoardArt(['1. On frappe les timbales : un son', '2. Le son : des ondes en vaguelettes', '3. Les vaguelettes vont jusqu’à l’oreille']) },
+    { tile: 2, text: 'Maintenant, sautez sur une onde. On y est. Oh… On est dans l’oreille ! C’est quoi ce machin qui vibre ? C’est le tympan. Le tympan vibre à la rencontre des sons. Continuons. Oh ! Des os ! C’est le marteau, l’étrier et l’enclume. Et là ! C’est la cochlée. Rentrons en classe !', art: sonEarArt },
+
+    { tile: 3, text: 'On est arrivés ! Emma, télécharge ces dernières infos sur le réseau. Moi et Roméo, on va écrire tout ce que l’on a appris au tableau. Info numéro 1 : Le son voyage jusque dans l’oreille pour rencontrer le tympan qui va alors vibrer. Info numéro 2 : Le son rencontre après le marteau, l’enclume et l’étrier. Info numéro 3 : Le son rencontre enfin la cochlée.', art: gravBoardArt(['1. Le son arrive au tympan : il vibre', '2. Puis : marteau, enclume, étrier', '3. Enfin : la cochlée']) },
+    { tile: 3, text: 'Ils sont là ! Salut les enfants. Aujourd’hui on va étudier… le son ! Oh, quelqu’un a déjà tout écrit ! Et… les enfants, c’est un archet sur mon bureau ?', art: sonBowDeskArt }
+  ]
+});
+
 /* ---------- Étagère ---------- */
 var shelf = document.getElementById('shelf');
 STORIES.forEach(function (s, i) {
