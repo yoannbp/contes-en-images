@@ -51,6 +51,7 @@ STORIES.splice(3, 0, {
 - Musique : lecteur intégré Spotify (iFrame API), visible en bas de l'écran. Non connecté à Spotify : aperçu de 30 s seulement. Pas de fichier audio dans le dépôt.
 - Dans le lecteur : image en grand, trait blanc en bas qui se remplit d'orange, temps écoulé à gauche, temps restant à droite.
 - Les identifiants Spotify viennent d'une recherche web (open.spotify.com) : non écoutés ni vérifiés par Claude.
+  « Il était un petit navire » (bateau à voile sur l’eau) : extrait de la page de l’album « 60 Comptines pour Enfants et Bébés » de La Reine des chansons pour enfants et bébés (titre et artiste confirmés dans la page ; non écouté).
 - Comptinios a aussi un artifact séparé (`https://claude.ai/artifact/EfQCPK6Zmq3CMwJpeC34vS`, construit par `scripts/build_comptinios_artifact.py`).
   Dans l'artifact, le lecteur Spotify est bloqué (la sécurité des artifacts refuse le script de open.spotify.com) : on y voit les images et la barre, mais pas de musique.
   La musique ne marche que sur le site GitHub Pages. L'artifact de Contes en images mène à cet artifact (`build_artifact.py` prend son URL en second argument).

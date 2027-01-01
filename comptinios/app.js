@@ -98,11 +98,34 @@ function wolfArt() {
     '</g>' +
   '</svg>';
 }
+function boatArt() {
+  var bg = 'bb' + (++gid);
+  return '<svg viewBox="0 0 400 300" role="img" aria-label="Un petit bateau à voile sur l’eau">' +
+    '<defs><linearGradient id="' + bg + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE8FF"/><stop offset="1" stop-color="#EAF8FF"/></linearGradient></defs>' +
+    '<rect width="400" height="300" fill="url(#' + bg + ')"/>' +
+    '<circle cx="330" cy="58" r="40" fill="#FFD23F" opacity=".25"/><circle cx="330" cy="58" r="26" fill="#FFD23F"/>' +
+    '<g fill="#fff" opacity=".92"><circle cx="70" cy="56" r="16"/><circle cx="92" cy="48" r="20"/><circle cx="118" cy="58" r="14"/><rect x="54" y="58" width="76" height="14" rx="7"/></g>' +
+    '<rect y="180" width="400" height="120" fill="#3E9BD8"/>' +
+    '<g transform="translate(200 186)">' +
+      '<path d="M0 -120 V0" stroke="#8A5A2B" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M6 -112 Q60 -70 64 -14 H6Z" fill="#fff" stroke="#14284B" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M-6 -96 Q-46 -60 -52 -14 H-6Z" fill="#FF6B4A" stroke="#14284B" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M0 -120 l26 10 l-26 10Z" fill="#E63946" stroke="#14284B" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M-92 0 H92 L66 40 H-66Z" fill="#C7772F" stroke="#14284B" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M-80 12 H80" stroke="#F0B26B" stroke-width="5" opacity=".8"/>' +
+      '<circle cx="-30" cy="22" r="7" fill="#FFE08A" stroke="#14284B" stroke-width="3"/><circle cx="0" cy="22" r="7" fill="#FFE08A" stroke="#14284B" stroke-width="3"/><circle cx="30" cy="22" r="7" fill="#FFE08A" stroke="#14284B" stroke-width="3"/>' +
+    '</g>' +
+    '<path d="M0 214 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V300 H0Z" fill="#3E9BD8" opacity=".95"/>' +
+    '<path d="M0 232 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>' +
+    '<path d="M0 270 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>' +
+  '</svg>';
+}
 var COMPTINES = [
   { title: 'Ah ! les crocodiles', uri: 'spotify:track:5jjltOC5Jzto54fcojObdK', art: crocArt },
   { title: 'Ah ! vous dirai-je, maman', uri: 'spotify:track:79dF82cCKxxrO7I05CykxP', art: candyArt },
   { title: 'À la claire fontaine', uri: 'spotify:track:4aDwh1E15pW1nXRxbvXqHY', art: nightingaleArt },
-  { title: 'Promenons-nous dans les bois', uri: 'spotify:track:5TdhU3fiZbC247YwqFTlAQ', art: wolfArt }
+  { title: 'Promenons-nous dans les bois', uri: 'spotify:track:5TdhU3fiZbC247YwqFTlAQ', art: wolfArt },
+  { title: 'Il était un petit navire', uri: 'spotify:track:6N5BlSQmZqSbHO1pZHannY', art: boatArt }
 ];
 
 var $ = function (id) { return document.getElementById(id); };
