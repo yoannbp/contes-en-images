@@ -2739,6 +2739,125 @@ STORIES.splice(11, 0, {
   ]
 });
 
+/* ---------- Histoire : la Terre et l'espace ---------- */
+function sysMap(big) {
+  var P = [['#B9B2A8', 30, 4, 200], ['#E8C27A', 46, 6, 20], ['#4D96FF', 62, 6, 300], ['#E2572E', 76, 5, 120], ['#D9A066', 96, 14, 230], ['#E6CF8A', 118, 11, 40], ['#8FE0E8', 134, 8, 160], ['#4D6BE0', 148, 8, 330]], out = '';
+  P.forEach(function (p) {
+    out += '<circle cx="200" cy="150" r="' + p[1] + '" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>';
+  });
+  P.forEach(function (p, i) {
+    var a = p[3] * Math.PI / 180, x = (200 + p[1] * Math.cos(a)).toFixed(1), y = (150 + p[1] * Math.sin(a)).toFixed(1);
+    if (i === 5) out += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (p[2] * 1.9) + '" ry="' + (p[2] * .5) + '" fill="none" stroke="#C9B26B" stroke-width="3" transform="rotate(-20 ' + x + ' ' + y + ')"/>';
+    out += '<circle cx="' + x + '" cy="' + y + '" r="' + p[2] + '" fill="' + p[0] + '" stroke="#14284B" stroke-width="2"/>';
+    if (i === 2) out += '<path d="M' + (x - 3) + ' ' + (y - 2) + ' q3 -3 5 0 q-1 3 -5 2Z" fill="#6DBB5A"/>';
+  });
+  return out + '<circle cx="200" cy="150" r="20" fill="#FFB02E" stroke="#14284B" stroke-width="3"/><circle cx="200" cy="150" r="28" fill="#FFD23F" opacity=".25"/>';
+}
+function espCoverArt() {
+  return scene('Une carte du système solaire', grad('#0B1233', '#2B2A6B'), [
+    stars([[30, 30, 3], [370, 40, 3], [50, 270, 2.5], [360, 270, 2.5], [330, 100, 2], [70, 100, 2]]),
+    it(sysMap()),
+    it(pill(96, 40, 160, 'Système solaire', 17))
+  ]);
+}
+function espBirthdayArt() {
+  var flames = '';
+  [170, 200, 230].forEach(function (x) { flames += '<rect x="' + (x - 3) + '" y="150" width="6" height="22" fill="#FF6B9E" stroke="#14284B" stroke-width="2"/><path d="M' + x + ' 128 q-8 12 0 20 q8 -8 0 -20Z" fill="#FFD23F" stroke="#E08E00" stroke-width="2"/>'; });
+  return scene('Joyeux anniversaire, Roméo !', grad('#FFE3F0', '#FFF6E6'), [
+    it(label(200, 44, 'Joyeux anniversaire !', 30)),
+    it('<rect y="262" width="400" height="38" fill="#D9B98C"/>'),
+    it('<rect x="140" y="172" width="120" height="44" rx="8" fill="#F5C26B" stroke="#14284B" stroke-width="4"/><rect x="120" y="212" width="160" height="50" rx="8" fill="#FF8FB8" stroke="#14284B" stroke-width="4"/><path d="M140 186 q10 12 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="5"/>' + flames),
+    it('<g stroke="#14284B" stroke-width="2"><ellipse cx="52" cy="110" rx="22" ry="28" fill="#E63946"/><ellipse cx="350" cy="104" rx="22" ry="28" fill="#4D96FF"/></g><path d="M52 138 V200 M350 132 V200" stroke="#14284B" stroke-width="2"/>'),
+    it(robot(70, 290, .8, RC.r, 'up') + robot(200, 296, .5, RC.e, 'up') + robot(330, 290, .8, RC.a, 'up'))
+  ]);
+}
+function espSydneyArt() {
+  return scene('À Sydney, en Australie : il est midi', grad('#7CC4F0', '#CFEFFF'), [
+    sun(200, 50, 26, '#FFD23F'),
+    it('<rect y="170" width="400" height="60" fill="#3E9BD8"/>' + waves(190, '#fff', .5) + '<path d="M0 226 Q100 210 200 224 T400 218 V300 H0Z" fill="#F2D9A0"/>'),
+    it('<path d="M250 170 Q262 120 290 120 Q296 150 290 170Z M290 170 Q300 110 340 112 Q340 150 330 170Z" fill="#fff" stroke="#14284B" stroke-width="3" stroke-linejoin="round"/>'),
+    it('<path d="M60 250 V196" stroke="#8A5A2B" stroke-width="5"/><path d="M20 200 Q60 160 100 200Z" fill="#E63946" stroke="#14284B" stroke-width="3"/>'),
+    it(robot(150, 290, .6, RC.r, 'up') + robot(210, 294, .6, RC.e, 'up') + robot(270, 290, .6, RC.a, 'up')),
+    it(pill(96, 40, 150, 'Sydney : midi', 20))
+  ]);
+}
+function espBelgiumArt() {
+  var w = '';
+  [[60, 190], [76, 190], [64, 222], [150, 180], [166, 180], [154, 212], [290, 186], [306, 186], [294, 218]].forEach(function (p) { w += '<rect x="' + p[0] + '" y="' + p[1] + '" width="11" height="14" fill="#FFE066"/>'; });
+  return scene('En Belgique : il est minuit', grad('#0B1233', '#2F3C7A'), [
+    stars([[40, 40, 3], [120, 70, 2.5], [250, 40, 3], [350, 90, 2.5], [200, 100, 2]]),
+    moon(320, 56, 24),
+    it('<rect y="262" width="400" height="38" fill="#2F3C5A"/><rect x="40" y="170" width="60" height="92" fill="#8A4B3A" stroke="#14284B" stroke-width="3"/><rect x="130" y="160" width="60" height="102" fill="#B5603F" stroke="#14284B" stroke-width="3"/><rect x="270" y="166" width="60" height="96" fill="#8A4B3A" stroke="#14284B" stroke-width="3"/>' + w),
+    it(robot(230, 290, .55, RC.r, 'side') + robot(355, 290, .5, RC.a, 'side')),
+    it(pill(98, 44, 150, 'Belgique : minuit', 17, '#CFE8FA'))
+  ]);
+}
+function espEarthArt() {
+  return scene('La Terre, moitié jour, moitié nuit, et ses 24 fuseaux horaires', grad('#0B1233', '#2B2A6B'), [
+    stars([[40, 40, 3], [360, 50, 3], [50, 260, 2.5], [350, 250, 2.5]]),
+    it('<circle cx="200" cy="150" r="104" fill="#4D96FF" stroke="#fff" stroke-width="3"/><path d="M150 90 Q180 70 210 100 Q200 130 170 130 Q140 120 150 90Z M230 150 Q262 140 270 180 Q252 214 230 196Z M140 170 Q160 160 170 190 Q150 210 136 190Z" fill="#6DBB5A"/>'),
+    it('<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"><ellipse cx="200" cy="150" rx="26" ry="104"/><ellipse cx="200" cy="150" rx="52" ry="104"/><ellipse cx="200" cy="150" rx="78" ry="104"/><path d="M200 46 V254"/></g>'),
+    it('<path d="M200 46 A104 104 0 0 1 200 254 A60 104 0 0 0 200 46Z" fill="#0B1233" opacity=".55"/>'),
+    it(label(120, 150, 'jour', 26, '#14284B') + label(290, 156, 'nuit', 26, '#fff')),
+    it(label(200, 286, '24 fuseaux horaires', 18, '#fff'))
+  ]);
+}
+function espSolarArt() {
+  return scene('Le système solaire : Mercure, Vénus, la Terre, Mars, Jupiter, Saturne, Uranus, Neptune', grad('#0B1233', '#2B2A6B'), [
+    stars([[30, 30, 3], [370, 40, 3], [50, 270, 2.5], [360, 270, 2.5]]),
+    it(sysMap()),
+    it('<text x="8" y="292" ' + FONT + ' font-size="13" fill="#fff">Me Voici Tout Mouillé, J’ai Suivi Un Nuage</text>')
+  ]);
+}
+function espStarsArt() {
+  var st = [];
+  for (var i = 0; i < 40; i++) st.push([(i * 97 % 380) + 10, (i * 53 % 190) + 10, 1.5 + (i % 3) * .5]);
+  return scene('À Nusantara, en Indonésie, il fait nuit et le ciel est plein d’étoiles', grad('#0B1233', '#3B2A7A'), [
+    stars(st),
+    moon(330, 60, 24),
+    it('<path d="M0 240 Q100 224 200 238 T400 230 V300 H0Z" fill="#2F3C5A"/><path d="M0 268 Q120 250 240 264 T400 258 V300 H0Z" fill="#E8D4A0" opacity=".7"/>'),
+    it(robot(120, 290, .55, RC.r, 'up') + robot(200, 296, .5, RC.e, 'up') + robot(280, 290, .55, RC.a, 'up')),
+    it(pill(98, 230, 150, 'Nusantara : nuit', 16, '#CFE8FA'))
+  ]);
+}
+function espDeskArt() {
+  return scene('Une maquette du système solaire sur le bureau', grad('#E9DAF8', '#D5C0F0'), [
+    it('<rect x="40" y="200" width="320" height="26" rx="6" fill="#8A5A2B" stroke="#14284B" stroke-width="3"/><path d="M62 226 V290 M338 226 V290" stroke="#8A5A2B" stroke-width="10"/>'),
+    it('<g stroke="#14284B" stroke-width="3"><circle cx="110" cy="166" r="28" fill="#FFB02E"/><circle cx="160" cy="176" r="6" fill="#B9B2A8"/><circle cx="182" cy="166" r="9" fill="#E8C27A"/><circle cx="208" cy="174" r="10" fill="#4D96FF"/><circle cx="232" cy="168" r="8" fill="#E2572E"/><circle cx="264" cy="160" r="22" fill="#D9A066"/><circle cx="302" cy="172" r="16" fill="#E6CF8A"/></g><path d="M110 200 H302" stroke="#14284B" stroke-width="2" stroke-dasharray="4 4"/>'),
+    it(robot(60, 290, .5, RC.r, 'side') + robot(340, 290, .5, RC.a, 'side')),
+    it(label(200, 80, '?', 60, '#E63946'))
+  ]);
+}
+function espTile(kind) {
+  return function () {
+    if (kind === 3) return gravTile(3)();
+    var inner = kind === 0 ? '<circle cx="130" cy="120" r="50" fill="#FFD23F"/><circle cx="290" cy="170" r="44" fill="#FFF1B8"/><circle cx="276" cy="160" r="8" fill="#F2DC8F"/><circle cx="302" cy="182" r="10" fill="#F2DC8F"/>'
+      : kind === 1 ? '<circle cx="200" cy="150" r="90" fill="#4D96FF" stroke="#14284B" stroke-width="5"/><path d="M150 100 Q180 80 206 108 Q194 134 168 132 Q140 124 150 100Z M230 156 Q258 148 264 184 Q248 212 230 196Z" fill="#6DBB5A"/>'
+      : '<path d="M60 60 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4Z M300 90 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3Z M200 190 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4Z M320 220 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3Z M100 220 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3Z" fill="#FFF3B0"/>';
+    return '<svg viewBox="0 0 400 300" role="img" aria-label="' + ['Le jour et la nuit', 'La Terre', 'Des étoiles'][kind] + '"><rect width="400" height="300" fill="' + (kind === 0 ? '#7CC4F0' : '#0B1233') + '"/>' + inner + '</svg>';
+  };
+}
+
+STORIES.splice(12, 0, {
+  title: '6. La Terre et l’espace', coverArt: espCoverArt, mark: '?',
+  tiles: [espTile(0), espTile(1), espTile(2), espTile(3)],
+  scenes: [
+    { tile: -1, text: 'Au revoir les enfants ! Demain, on va continuer d’étudier la science et explorer la Terre et l’espace. À demain ! Joyeux anniversaire ! Joyeux anniversaire ! Joyeux anniversaire, Roméo ! Joyeux anniversaire ! Merci Emma et Arthur ! En plus, j’adore l’espace ! Super Robots, connectez-vous !', art: espBirthdayArt },
+
+    { tile: 0, text: 'On est à la plage ! On est à Sydney, en Australie ! On est sur la côte de l’état de Nouvelle-Galles-du-Sud. Il fait jour ! C’est midi ! Connectez-vous !', art: espSydneyArt },
+    { tile: 0, text: 'Aïe ! Ouille ! On est en Belgique ! On est au même moment qu’en Australie, pas la même heure ! Ha ha ha ! C’est minuit !', art: espBelgiumArt },
+
+    { tile: 1, text: 'On est dans l’espace ! Pourquoi en Australie, il fait jour alors qu’en Belgique, il fait nuit ? La Terre est divisée en 24 « fuseaux horaires ». Cela veut dire que si en Australie et les pays autour, comme la Nouvelle-Zélande ou le Vanuatu il fait jour, en Belgique et les pays autour, comme la France ou l’Allemagne il fait nuit ! Hein, d’accord !', art: espEarthArt },
+    { tile: 1, text: 'Allons dans le Système Solaire. Les planètes du système Solaire s’appellent « Mercure, Vénus, la Terre, Mars, Jupiter, Saturne, Uranus et Neptune ». Une phrase mnémotechnique pour se rappeler de l’ordre des planètes : Me Voici Tout Mouillé, J’ai Suivi Un Nuage. Emma, télécharge ces infos sur le réseau et passons à autre chose.', art: espSolarArt },
+    { tile: 1, text: 'Info numéro 1 : S’il fait jour en Australie, aux îles Salomon et dans d’autres pays, il fait nuit en Belgique, aux Pays-Bas et dans d’autres pays. Info numéro 2 : Les planètes du Système Solaire s’appellent « Mercure, Vénus, la Terre, Mars, Jupiter, Saturne, Uranus et Neptune ». Info numéro 3 : Voici une phrase mnémotechnique pour se rappeler de l’ordre des planètes : Me Voici Tout Mouillé, J’ai Suivi Un Nuage. Super Robots, connectez-vous !', art: gravBoardArt(['1. Jour en Australie : nuit en Belgique', '2. Mercure, Vénus, Terre, Mars, Jupiter…', '3. Me Voici Tout Mouillé, J’ai Suivi Un Nuage']) },
+
+    { tile: 2, text: 'On est à Nusantara en Indonésie. Il fait nuit ! Regardez le ciel. Oh… des étoiles ! Savez-vous qu’il y a moins de grains de sable sur toutes les plages de la Terre que d’étoiles dans tout l’Univers ? Rentrons vite en classe !', art: espStarsArt },
+
+    { tile: 3, text: 'Arthur, charge l’info sur le réseau pendant que Roméo et moi, on écrit tout ce que l’on a appris au tableau. Dernière info : Il y a moins de grains de sable sur toute notre planète que d’étoiles dans l’univers.', art: gravBoardArt(['Dernière info', '', 'Moins de grains de sable sur la Terre', 'que d’étoiles dans l’univers'].filter(function (l) { return l; })) },
+    { tile: 3, text: 'Les enfants sont arrivés ! Bonjour les enfants ! Vous avez fait des recherches sur la Terre et l’Espace ? Oh, les infos sont écrites ! Les enfants, est-ce que c’est une maquette du système solaire sur mon bureau ?', art: espDeskArt }
+  ]
+});
+
 /* ---------- Étagère ---------- */
 var shelf = document.getElementById('shelf');
 STORIES.forEach(function (s, i) {
@@ -2856,7 +2975,7 @@ var PRONO = {
   'Erevan': 'Érévane', 'Ebla': 'Ébla', 'Omeyyades': 'Omèyades', 'Ryad': 'Riade', 'Mohammad': 'Mohamade',
   'Canberra': 'Canbèra', 'Sydney': 'Sydney', 'Hobart': 'Hobare', 'Wellington': 'Ouéline-tonne', 'Auckland': 'Oque-lande', 'Nuku’alofa': 'Noukou alofa',
   'Funafuti': 'Founafouti', 'Tuvalu': 'Touvalou', 'Suva': 'Souva', 'Port Moresby': 'Pore Morèzebi', 'Nauru': 'Noru', 'Yaren': 'Yarène', 'Vanuatu': 'Vanouatou',
-  'Redwood': 'Rèdwoude', 'séquoia': 'sékoïa', 'yes': 'yèce', 'Isaac Newton': 'Izak Nioutone', 'Let’s go': 'Lètse go', 'fish and chips': 'fiche ènd tchipse', 'OK': 'Oké', 'Wow': 'Woo'
+  'Nusantara': 'Nousantara', 'Redwood': 'Rèdwoude', 'séquoia': 'sékoïa', 'yes': 'yèce', 'Isaac Newton': 'Izak Nioutone', 'Let’s go': 'Lètse go', 'fish and chips': 'fiche ènd tchipse', 'OK': 'Oké', 'Wow': 'Woo'
 };
 function spoken(text) {
   var keys = Object.keys(PRONO);

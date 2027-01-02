@@ -19,7 +19,7 @@ et des dessins SVG apparaissent au fil de la narration. Projet personnel de Paul
    Chaque `it(...)` est un élément qui « surgit » à son tour (ordre d'apparition = ordre dans le tableau).
 2. **Drapeaux** : objet `FL` (`FL.code = [largeur, hauteur, svg]`), `flagArt`, `flagScene`, `flagSceneA`, `flagTile`.
 3. **Histoires** (titres numérotés : « 1. Europe » … « 7. Antarctique ») : tableau `STORIES` (3 contes d'origine), puis un bloc par voyage qui s'insère avec
-   `STORIES.unshift(...)` / `STORIES.splice(i, 0, ...)`. Ordre final affiché : Europe, Afrique, Asie, Amérique du Nord, Amérique du Sud, Océanie, Antarctique, « 1. Gravité et magnétisme », « 2. La lumière » et « 3. L’électricité » et « 4. Le son » et « 5. Les plantes » (histoires de science, texte de Paul, 3 Super Robots : Roméo, Emma, Arthur ; cases : aimant/parc/pommier/tableau, puis Soleil/orage/ampoule/tableau, puis atome/orage/train/tableau, puis timbale/violoncelle/oreille/tableau, puis arbre/tulipe/buis/tableau), puis les 3 contes.
+   `STORIES.unshift(...)` / `STORIES.splice(i, 0, ...)`. Ordre final affiché : Europe, Afrique, Asie, Amérique du Nord, Amérique du Sud, Océanie, Antarctique, « 1. Gravité et magnétisme », « 2. La lumière » et « 3. L’électricité » et « 4. Le son » et « 5. Les plantes » et « 6. La Terre et l’espace » (histoires de science, texte de Paul, 3 Super Robots : Roméo, Emma, Arthur ; cases : aimant/parc/pommier/tableau, puis Soleil/orage/ampoule/tableau, puis atome/orage/train/tableau, puis timbale/violoncelle/oreille/tableau, puis arbre/tulipe/buis/tableau, puis jour/Terre/étoiles/tableau), puis les 3 contes.
 4. **Étagère** : construit les cartes (durée estimée = nombre de caractères / 14).
 5. **Lecteur** : `openStory`, `start`, synthèse vocale du navigateur (`speechSynthesis`, voix française de l'appareil), bande de cases en bas.
 
@@ -97,6 +97,9 @@ STORIES.splice(3, 0, {
 - Les plantes : « Quand les racines s’unissent, elles forment une tige » (inexact : la tige vient de la pousse, pas de racines qui s’unissent) ; « l’if peut être taillé en buis » (le buis est une autre plante ; l’if se taille en formes de buis) ;
   « séquoia à feuilles d’if de 115,55 mètres » (le plus haut arbre connu, Hyperion, mesure environ 115,9 m ; 115,55 m était une mesure antérieure) — non corrigés ; pas de « Fin ».
   Orthographe corrigée : « c’est », « est-ce que », « 115,55 » (virgule collée).
+- La Terre et l’espace : « 24 fuseaux horaires » (simplification : il y en a davantage en pratique) ; Sydney midi / Belgique minuit (décalage réel d’environ 9 à 10 heures, pas 12) ;
+  « moins de grains de sable sur les plages de la Terre que d’étoiles dans l’Univers » (estimation courante, non vérifiée) — non corrigés ; pas de « Fin ».
+  Orthographe corrigée : « Savez-vous », « S’il fait jour », « est-ce que », « la Terre », « mnémotechnique », « Roméo et moi, on écrit », « et dans d’autres pays ».
 - Hauteurs vérifiées en nov. 2026 : Mont-Blanc 4 807 m, tour Eiffel 330 m.
 
 ## Hébergement
