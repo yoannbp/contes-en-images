@@ -54,6 +54,7 @@ STORIES.splice(3, 0, {
   « Il était un petit navire » (bateau à voile sur l’eau) : extrait de la page de l’album « 60 Comptines pour Enfants et Bébés » de La Reine des chansons pour enfants et bébés (titre et artiste confirmés dans la page ; non écouté).
   « Pirouette, cacahuète » (maison) : même album, même artiste (titre et artiste confirmés dans la page ; non écouté).
   « Petit papa Noël » (père Noël) : Tino Rossi, version originale de 3 min 15 (titre et artiste lus dans l’embed Spotify ; non écouté).
+  « Savez-vous planter les choux » (chou dans un jardin) : même album et même artiste que « Pirouette, cacahuète » (titre et artiste confirmés dans la page ; non écouté).
 - Comptinios a aussi un artifact séparé (`https://claude.ai/artifact/EfQCPK6Zmq3CMwJpeC34vS`, construit par `scripts/build_comptinios_artifact.py`).
   Dans l'artifact, le lecteur Spotify est bloqué (la sécurité des artifacts refuse le script de open.spotify.com) : on y voit les images et la barre, mais pas de musique.
   La musique ne marche que sur le site GitHub Pages. L'artifact de Contes en images mène à cet artifact (`build_artifact.py` prend son URL en second argument).

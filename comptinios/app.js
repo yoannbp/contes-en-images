@@ -161,6 +161,29 @@ function santaArt() {
     '<circle cx="250" cy="52" r="14" fill="#fff" stroke="#14284B" stroke-width="4"/>' +
   '</svg>';
 }
+function cabbageArt() {
+  var bg = 'kb' + (++gid), rows = '';
+  [[60, 244], [130, 256], [270, 256], [340, 244]].forEach(function (c) {
+    rows += '<g transform="translate(' + c[0] + ' ' + c[1] + ')"><ellipse cx="0" cy="6" rx="26" ry="8" fill="#14284B" opacity=".12"/><circle cx="0" cy="-8" r="22" fill="#7FCB6A" stroke="#14284B" stroke-width="3"/><path d="M-14 -10 Q0 -30 14 -10" fill="none" stroke="#4FA84A" stroke-width="3"/></g>';
+  });
+  return '<svg viewBox="0 0 400 300" role="img" aria-label="Un gros chou dans un jardin">' +
+    '<defs><linearGradient id="' + bg + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE8FF"/><stop offset="1" stop-color="#EAF8D7"/></linearGradient></defs>' +
+    '<rect width="400" height="300" fill="url(#' + bg + ')"/>' +
+    '<circle cx="334" cy="52" r="38" fill="#FFD23F" opacity=".25"/><circle cx="334" cy="52" r="25" fill="#FFD23F"/>' +
+    '<g fill="#fff" opacity=".92"><circle cx="62" cy="50" r="15"/><circle cx="84" cy="42" r="19"/><circle cx="110" cy="52" r="13"/><rect x="48" y="52" width="74" height="13" rx="6"/></g>' +
+    '<path d="M0 176 H400" stroke="#8A5A2B" stroke-width="6"/><path d="M20 176 V130 M70 176 V126 M120 176 V130 M170 176 V126 M230 176 V126 M280 176 V130 M330 176 V126 M380 176 V130" stroke="#C7772F" stroke-width="8" stroke-linecap="round"/>' +
+    '<path d="M0 200 Q100 184 200 198 T400 192 V300 H0Z" fill="#8A5A2B"/><path d="M0 200 Q100 184 200 198 T400 192" fill="none" stroke="#6B4423" stroke-width="4"/>' +
+    '<path d="M0 230 H400 M0 262 H400" stroke="#6B4423" stroke-width="3" opacity=".6"/>' + rows +
+    '<g transform="translate(200 214)"><ellipse cx="0" cy="54" rx="92" ry="12" fill="#14284B" opacity=".18"/>' +
+      '<path d="M-96 20 Q-124 -26 -70 -34 Q-80 -70 -30 -66 Q-16 -102 30 -84 Q76 -96 86 -52 Q130 -30 96 20 Q60 64 0 60 Q-60 64 -96 20Z" fill="#5FB24F" stroke="#14284B" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M-70 10 Q-80 -20 -52 -36 M70 10 Q84 -20 58 -38" fill="none" stroke="#3E8A3A" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="0" cy="-2" r="52" fill="#9ADB7E" stroke="#14284B" stroke-width="4"/>' +
+      '<path d="M-36 -24 Q0 -58 36 -24 M-44 -2 Q0 -46 44 -2 M-36 22 Q0 -28 36 22" fill="none" stroke="#5FB24F" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M0 -50 V46" stroke="#5FB24F" stroke-width="3"/>' +
+      '<circle cx="-16" cy="-6" r="6" fill="#fff" stroke="#14284B" stroke-width="2.5"/><circle cx="16" cy="-6" r="6" fill="#fff" stroke="#14284B" stroke-width="2.5"/><circle cx="-15" cy="-5" r="2.6" fill="#14284B"/><circle cx="17" cy="-5" r="2.6" fill="#14284B"/>' +
+      '<path d="M-10 12 Q0 22 10 12" fill="none" stroke="#14284B" stroke-width="3" stroke-linecap="round"/></g>' +
+  '</svg>';
+}
 var COMPTINES = [
   { title: 'Ah ! les crocodiles', uri: 'spotify:track:5jjltOC5Jzto54fcojObdK', art: crocArt },
   { title: 'Ah ! vous dirai-je, maman', uri: 'spotify:track:79dF82cCKxxrO7I05CykxP', art: candyArt },
@@ -168,7 +191,8 @@ var COMPTINES = [
   { title: 'Promenons-nous dans les bois', uri: 'spotify:track:5TdhU3fiZbC247YwqFTlAQ', art: wolfArt },
   { title: 'Il était un petit navire', uri: 'spotify:track:6N5BlSQmZqSbHO1pZHannY', art: boatArt },
   { title: 'Pirouette, cacahuète', uri: 'spotify:track:5AeHE6rUHab63SHR5w6Xme', art: houseArt },
-  { title: 'Petit papa Noël', uri: 'spotify:track:5FHMtswRpmTObVb9wnZWga', art: santaArt }
+  { title: 'Petit papa Noël', uri: 'spotify:track:5FHMtswRpmTObVb9wnZWga', art: santaArt },
+  { title: 'Savez-vous planter les choux', uri: 'spotify:track:1DyXba2QoJgfbGE4yQMoIc', art: cabbageArt }
 ];
 
 var $ = function (id) { return document.getElementById(id); };
