@@ -138,13 +138,37 @@ function houseArt() {
     '<g><circle cx="56" cy="252" r="8" fill="#FF6B9E"/><circle cx="76" cy="258" r="8" fill="#FFD23F"/><circle cx="340" cy="254" r="8" fill="#FF6B9E"/><circle cx="360" cy="260" r="8" fill="#FFD23F"/><path d="M56 260 V276 M76 266 V280 M340 262 V278 M360 268 V282" stroke="#3C9A4A" stroke-width="4"/></g>' +
   '</svg>';
 }
+function santaArt() {
+  var bg = 'sb' + (++gid), snow = '';
+  [[40, 50], [110, 120], [70, 200], [330, 60], [360, 150], [300, 220], [200, 30], [150, 260], [250, 270]].forEach(function (f) {
+    snow += '<circle cx="' + f[0] + '" cy="' + f[1] + '" r="5" fill="#fff"/>';
+  });
+  return '<svg viewBox="0 0 400 300" role="img" aria-label="Le père Noël">' +
+    '<defs><linearGradient id="' + bg + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17284F"/><stop offset="1" stop-color="#3D5A9E"/></linearGradient></defs>' +
+    '<rect width="400" height="300" fill="url(#' + bg + ')"/>' + snow +
+    '<path d="M0 262 Q100 240 200 258 T400 248 V300 H0Z" fill="#fff"/>' +
+    '<path d="M110 300 Q112 214 200 206 Q288 214 290 300Z" fill="#D7263D" stroke="#14284B" stroke-width="4"/>' +
+    '<rect x="110" y="262" width="180" height="16" fill="#14284B"/><rect x="184" y="260" width="32" height="20" rx="3" fill="#FFD23F" stroke="#14284B" stroke-width="3"/>' +
+    '<path d="M110 232 Q200 214 290 232 V248 Q200 232 110 248Z" fill="#fff" stroke="#14284B" stroke-width="3"/>' +
+    '<circle cx="200" cy="138" r="56" fill="#F6C9A4" stroke="#14284B" stroke-width="4"/>' +
+    '<path d="M138 150 Q136 226 200 232 Q264 226 262 150 Q244 184 200 184 Q156 184 138 150Z" fill="#fff" stroke="#14284B" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M168 158 Q200 172 232 158 Q214 150 200 156 Q186 150 168 158Z" fill="#fff" stroke="#14284B" stroke-width="3"/>' +
+    '<circle cx="176" cy="126" r="5" fill="#14284B"/><circle cx="224" cy="126" r="5" fill="#14284B"/><circle cx="178" cy="124" r="1.6" fill="#fff"/><circle cx="226" cy="124" r="1.6" fill="#fff"/>' +
+    '<circle cx="200" cy="142" r="10" fill="#F08A7E" stroke="#14284B" stroke-width="3"/><circle cx="162" cy="146" r="9" fill="#F08A7E" opacity=".6"/><circle cx="238" cy="146" r="9" fill="#F08A7E" opacity=".6"/>' +
+    '<path d="M186 164 Q200 174 214 164" fill="none" stroke="#14284B" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M150 102 Q152 52 206 48 Q254 52 250 102 Q200 90 150 102Z" fill="#D7263D" stroke="#14284B" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M140 104 Q200 86 260 104 V122 Q200 108 140 122Z" fill="#fff" stroke="#14284B" stroke-width="4"/>' +
+    '<circle cx="250" cy="52" r="14" fill="#fff" stroke="#14284B" stroke-width="4"/>' +
+  '</svg>';
+}
 var COMPTINES = [
   { title: 'Ah ! les crocodiles', uri: 'spotify:track:5jjltOC5Jzto54fcojObdK', art: crocArt },
   { title: 'Ah ! vous dirai-je, maman', uri: 'spotify:track:79dF82cCKxxrO7I05CykxP', art: candyArt },
   { title: 'À la claire fontaine', uri: 'spotify:track:4aDwh1E15pW1nXRxbvXqHY', art: nightingaleArt },
   { title: 'Promenons-nous dans les bois', uri: 'spotify:track:5TdhU3fiZbC247YwqFTlAQ', art: wolfArt },
   { title: 'Il était un petit navire', uri: 'spotify:track:6N5BlSQmZqSbHO1pZHannY', art: boatArt },
-  { title: 'Pirouette, cacahuète', uri: 'spotify:track:5AeHE6rUHab63SHR5w6Xme', art: houseArt }
+  { title: 'Pirouette, cacahuète', uri: 'spotify:track:5AeHE6rUHab63SHR5w6Xme', art: houseArt },
+  { title: 'Petit papa Noël', uri: 'spotify:track:5FHMtswRpmTObVb9wnZWga', art: santaArt }
 ];
 
 var $ = function (id) { return document.getElementById(id); };
