@@ -2619,6 +2619,126 @@ STORIES.splice(10, 0, {
   ]
 });
 
+/* ---------- Histoire : les plantes ---------- */
+function tulip(x, y, s, c) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0 0 V-34" stroke="#3C9A4A" stroke-width="4"/><path d="M0 -8 Q-14 -18 -16 -30 Q-4 -24 0 -8Z" fill="#4CAF50"/><path d="M-10 -34 Q-12 -54 0 -58 Q12 -54 10 -34 Q0 -28 -10 -34Z" fill="' + c + '" stroke="#14284B" stroke-width="2"/><path d="M-10 -34 Q-6 -52 0 -58 Q6 -52 10 -34" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/></g>';
+}
+function bigTree(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    '<path d="M-16 0 Q-10 -50 -8 -90 H8 Q10 -50 16 0Z" fill="#8A5A2B" stroke="#14284B" stroke-width="4" stroke-linejoin="round"/><path d="M-4 0 Q-2 -40 -2 -80 M5 -4 Q6 -44 4 -84" stroke="#6B4423" stroke-width="3" fill="none"/>' +
+    '<circle cx="0" cy="-130" r="58" fill="#3C9A4A" stroke="#14284B" stroke-width="4"/><circle cx="-46" cy="-102" r="36" fill="#4CAF50" stroke="#14284B" stroke-width="4"/><circle cx="46" cy="-102" r="36" fill="#4CAF50" stroke="#14284B" stroke-width="4"/>' +
+    '<circle cx="-14" cy="-148" r="12" fill="#6DBB5A" opacity=".7"/><circle cx="24" cy="-122" r="9" fill="#6DBB5A" opacity=".7"/></g>';
+}
+function plaCoverArt() {
+  return scene('Un grand arbre', grad('#BFE8FF', '#EAF8D7'), [
+    sun(330, 54, 26, '#FFD23F'),
+    cloud(50, 60, 1),
+    it('<path d="M0 240 Q100 214 200 234 T400 226 V300 H0Z" fill="#6DBB5A"/><path d="M0 268 Q120 250 230 266 T400 260 V300 H0Z" fill="#4FA84A"/>'),
+    it(bigTree(200, 262, 1.2)),
+    it('<g fill="#E63946"><circle cx="176" cy="138" r="6"/><circle cx="226" cy="120" r="6"/><circle cx="206" cy="158" r="6"/></g>')
+  ]);
+}
+function plaIntroArt() {
+  return scene('Demain, on explore les plantes', grad('#E0F5D8', '#F4FBEF'), [
+    it(pill(200, 58, 250, 'Les plantes', 32)),
+    it(tulip(40, 276, 1.2, '#E63946') + tulip(360, 276, 1.2, '#FFD23F') + tulip(70, 276, 1, '#FF8FB8') + tulip(330, 276, 1, '#9B5DE5')),
+    it(robot(120, 276, 1, RC.r, 'up') + robot(200, 276, 1, RC.e, 'up') + robot(280, 276, 1, RC.a, 'up'))
+  ]);
+}
+function plaRedwoodArt() {
+  return scene('Le plus grand arbre du monde, un séquoia de 115,55 mètres', grad('#BFE8FF', '#DDF3E4'), [
+    it('<path d="M0 262 Q100 244 200 258 T400 250 V300 H0Z" fill="#4FA84A"/>'),
+    it('<path d="M168 270 Q176 120 178 -10 H222 Q224 120 232 270Z" fill="#A5522F" stroke="#14284B" stroke-width="4"/><path d="M188 260 V10 M200 260 V10 M212 260 V10" stroke="#7E3D20" stroke-width="3" opacity=".7"/>'),
+    it('<g fill="#2F8A45" stroke="#14284B" stroke-width="3"><path d="M178 70 Q120 60 100 90 Q140 96 178 90Z"/><path d="M222 50 Q280 40 300 70 Q260 76 222 70Z"/><path d="M178 150 Q130 140 110 168 Q150 172 178 168Z"/><path d="M222 130 Q270 120 292 148 Q252 154 222 150Z"/></g>'),
+    it(robot(120, 284, .5, RC.r, 'up') + robot(280, 284, .5, RC.a, 'up')),
+    it(pill(88, 40, 150, '115,55 m', 24)),
+    it(label(88, 66, 'séquoia à feuilles d’if', 14))
+  ]);
+}
+function plaTulipFieldArt() {
+  var rows = '', cols = ['#E63946', '#FFD23F', '#FF8FB8', '#9B5DE5', '#FF9F1C'];
+  for (var r = 0; r < 4; r++) {
+    for (var k = 0; k < 9; k++) rows += tulip(24 + k * 44 + (r % 2) * 20, 190 + r * 34, .55 + r * .16, cols[(k + r) % cols.length]);
+  }
+  return scene('Des champs de tulipes aux Pays-Bas', grad('#BFE8FF', '#F6F1DC'), [
+    cloud(60, 50, 1), sun(340, 50, 24, '#FFD23F'),
+    it('<rect y="150" width="400" height="150" fill="#6DBB5A"/><path d="M0 150 H400" stroke="#4FA84A" stroke-width="4"/>'),
+    it('<path d="M300 150 L318 90 H342 L360 150Z" fill="#F4F0E6" stroke="#14284B" stroke-width="3"/><path d="M330 98 L300 60 M330 98 L366 72 M330 98 L360 130 M330 98 L296 126" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/>'),
+    it(rows),
+    it(label(120, 40, 'Pays-Bas', 28))
+  ]);
+}
+function plaRootsArt() {
+  var roots = '';
+  [[200, 120, 120, 260], [200, 120, 160, 280], [200, 120, 240, 280], [200, 120, 290, 250], [200, 120, 200, 290], [150, 200, 90, 250], [250, 200, 320, 230]].forEach(function (r) {
+    roots += '<path d="M' + r[0] + ' ' + r[1] + ' Q' + ((r[0] + r[2]) / 2 + 10) + ' ' + ((r[1] + r[3]) / 2 - 10) + ' ' + r[2] + ' ' + r[3] + '" fill="none" stroke="#F0E2C0" stroke-width="7" stroke-linecap="round"/>';
+  });
+  return scene('Dans les racines : des milliers de petits bâtons dans le sol', grad('#8A5A2B', '#5B3A1E'), [
+    it('<rect y="0" width="400" height="60" fill="#6DBB5A"/><path d="M0 60 H400" stroke="#14284B" stroke-width="4"/>'),
+    it('<g fill="#6B4423" opacity=".7"><circle cx="60" cy="120" r="9"/><circle cx="330" cy="150" r="11"/><circle cx="80" cy="220" r="8"/><circle cx="340" cy="260" r="9"/></g>'),
+    it(roots),
+    it(robot(90, 150, .5, RC.r, 'up') + robot(310, 206, .5, RC.a, 'up') + robot(210, 260, .5, RC.e, 'up')),
+    it(label(200, 100, 'Les racines', 30, '#fff'))
+  ]);
+}
+function plaStemArt() {
+  return scene('Les racines s’unissent en une tige qui porte les feuilles', grad('#DDF3E4', '#F6F1DC'), [
+    it('<rect y="210" width="400" height="90" fill="#8A5A2B"/><path d="M0 210 H400" stroke="#14284B" stroke-width="4"/>'),
+    it('<g fill="none" stroke="#F0E2C0" stroke-width="6" stroke-linecap="round"><path d="M200 210 Q150 250 120 290"/><path d="M200 210 Q230 260 260 292"/><path d="M200 210 Q200 250 196 292"/></g>'),
+    it('<path d="M200 212 V80" stroke="#3C9A4A" stroke-width="12" stroke-linecap="round"/>'),
+    it('<g fill="#4CAF50" stroke="#14284B" stroke-width="3"><path d="M200 150 Q140 120 120 150 Q160 170 200 160Z"/><path d="M200 120 Q260 90 284 118 Q244 140 200 130Z"/><path d="M200 90 Q170 50 144 56 Q150 90 200 100Z"/><path d="M200 86 Q236 44 262 52 Q252 84 200 96Z"/></g>'),
+    it(robot(70, 206, .55, RC.r, 'up') + robot(330, 206, .55, RC.a, 'up')),
+    it(label(200, 36, 'La tige et les feuilles', 26))
+  ]);
+}
+function plaGardenArt() {
+  return scene('Un jardin avec de l’if taillé en forme de buis', grad('#BFE8FF', '#E6F5D8'), [
+    sun(340, 50, 24, '#FFD23F'),
+    it('<path d="M0 230 Q100 210 200 226 T400 220 V300 H0Z" fill="#6DBB5A"/>'),
+    it('<g fill="#2F8A45" stroke="#14284B" stroke-width="4"><circle cx="90" cy="190" r="42"/><path d="M200 110 L252 226 H148Z"/><rect x="290" y="170" width="74" height="56" rx="10"/></g><g fill="#8A5A2B"><rect x="82" y="228" width="16" height="16"/><rect x="194" y="224" width="12" height="16"/></g>'),
+    it(robot(60, 284, .55, RC.r, 'up') + robot(200, 290, .5, RC.e, 'up') + robot(340, 284, .55, RC.a, 'up')),
+    it(label(200, 50, 'L’if taillé', 28))
+  ]);
+}
+function plaDeskArt() {
+  return scene('Un bouquet de fleurs sur le bureau', grad('#E9DAF8', '#D5C0F0'), [
+    it('<rect x="40" y="190" width="320" height="26" rx="6" fill="#8A5A2B" stroke="#14284B" stroke-width="3"/><path d="M62 216 V280 M338 216 V280" stroke="#8A5A2B" stroke-width="10"/>'),
+    it('<path d="M172 190 Q166 150 176 130 H224 Q234 150 228 190Z" fill="#7FA6F5" stroke="#14284B" stroke-width="4"/>'),
+    it('<path d="M190 130 L178 70 M200 130 V56 M210 130 L224 72" stroke="#3C9A4A" stroke-width="5" stroke-linecap="round"/><g stroke="#14284B" stroke-width="3"><circle cx="176" cy="64" r="15" fill="#FF8FB8"/><circle cx="200" cy="48" r="15" fill="#FFD23F"/><circle cx="226" cy="66" r="15" fill="#E63946"/></g><g fill="#fff"><circle cx="176" cy="64" r="4"/><circle cx="200" cy="48" r="4"/><circle cx="226" cy="66" r="4"/></g>'),
+    it(robot(80, 290, .6, RC.r, 'side') + robot(320, 290, .6, RC.a, 'side')),
+    it(label(320, 90, '?', 60, '#E63946'))
+  ]);
+}
+function plaTile(kind) {
+  return function () {
+    if (kind === 3) return gravTile(3)();
+    var inner = kind === 0 ? bigTree(200, 270, 1.2)
+      : kind === 1 ? tulip(120, 260, 2.4, '#E63946') + tulip(250, 260, 2.4, '#FFD23F') + tulip(320, 270, 1.6, '#FF8FB8')
+      : '<g fill="#2F8A45" stroke="#14284B" stroke-width="5"><circle cx="110" cy="190" r="56"/><path d="M230 70 L310 250 H150Z" transform="translate(20 0)"/></g>';
+    return '<svg viewBox="0 0 400 300" role="img" aria-label="' + ['Un arbre', 'Des tulipes', 'Du buis et de l’if'][kind] + '"><rect width="400" height="300" fill="#DCEBFA"/><rect y="250" width="400" height="50" fill="#6DBB5A"/>' + inner + '</svg>';
+  };
+}
+
+STORIES.splice(11, 0, {
+  title: '5. Les plantes', coverArt: plaCoverArt, mark: '?',
+  tiles: [plaTile(0), plaTile(1), plaTile(2), plaTile(3)],
+  scenes: [
+    { tile: -1, text: 'Les enfants, une seconde ! Demain on va toujours étudier la science et on explorera les plantes ! Au revoir ! Les plantes, trop bien ! Super Robots, connectez-vous !', art: plaIntroArt },
+
+    { tile: 0, text: 'On est… dans un parc ? Oui ! On est dans le parc national de Redwood, en Californie. Cet arbre est immense ! C’est le plus grand arbre du monde. Un séquoia à feuilles d’if de 115,55 mètres de haut. Suivez-moi ! Super Robots, connectez-vous !', art: plaRedwoodArt },
+
+    { tile: 1, text: 'Alors… On est aux Pays-Bas ! Voici des champs de tulipes ! Super Robots, rentrez dans cette tulipe !', art: plaTulipFieldArt },
+    { tile: 1, text: 'On est dans les racines ! Oh ! On dirait des milliers de petits bâtons qui s’enfoncent loin dans le sol ! Emma, charge ces infos sur le réseau !', art: plaRootsArt },
+    { tile: 1, text: 'Info numéro 1 : Le plus grand arbre du monde se trouve dans le parc national de Redwood, en Californie. C’est un séquoia à feuilles d’if de 115,55 mètres de haut. Info numéro 2 : Aux Pays-Bas, on peut admirer des champs de tulipes. Info numéro 3 : Les racines sont des sortes de milliers de petits bâtons qui s’enfoncent loin dans le sol.', art: gravBoardArt(['1. Le plus grand arbre : Redwood, Californie', '2. Pays-Bas : des champs de tulipes', '3. Les racines : des milliers de petits bâtons']) },
+    { tile: 1, text: 'Montez ces racines ! Elles s’unissent ! Quand elles s’unissent, elles forment une tige. Allez à gauche ! Une feuille ! La tige dessert plein de petites feuilles ! Super Robots, connectez-vous !', art: plaStemArt },
+
+    { tile: 2, text: 'On est dans un jardin ! Arthur, pourquoi on est dans un jardin ? Oh ! Du buis ! Savez-vous que l’arbre s’appelant « if » peut être très bien taillé en buis ? Je ne le savais pas. Rentrons en classe !', art: plaGardenArt },
+
+    { tile: 3, text: 'Roméo, télécharge les dernières informations sur le réseau pendant qu’Emma et moi, on écrit ce que l’on a appris au tableau. Info numéro 1 : Quand les racines s’unissent, elles forment la tige. Info numéro 2 : La tige dessert plein de petites feuilles. Info numéro 3 : L’arbre s’appelant « if » est très bien taillé en buis.', art: gravBoardArt(['1. Racines unies : la tige', '2. La tige dessert les feuilles', '3. L’if : taillé en buis']) },
+    { tile: 3, text: 'Les enfants arrivent ! Bonjour les enfants ! Le tableau est rempli d’infos, dis donc ! Les enfants, est-ce que c’est un bouquet de fleurs sur mon bureau ?', art: plaDeskArt }
+  ]
+});
+
 /* ---------- Étagère ---------- */
 var shelf = document.getElementById('shelf');
 STORIES.forEach(function (s, i) {
@@ -2736,7 +2856,7 @@ var PRONO = {
   'Erevan': 'Érévane', 'Ebla': 'Ébla', 'Omeyyades': 'Omèyades', 'Ryad': 'Riade', 'Mohammad': 'Mohamade',
   'Canberra': 'Canbèra', 'Sydney': 'Sydney', 'Hobart': 'Hobare', 'Wellington': 'Ouéline-tonne', 'Auckland': 'Oque-lande', 'Nuku’alofa': 'Noukou alofa',
   'Funafuti': 'Founafouti', 'Tuvalu': 'Touvalou', 'Suva': 'Souva', 'Port Moresby': 'Pore Morèzebi', 'Nauru': 'Noru', 'Yaren': 'Yarène', 'Vanuatu': 'Vanouatou',
-  'yes': 'yèce', 'Isaac Newton': 'Izak Nioutone', 'Let’s go': 'Lètse go', 'fish and chips': 'fiche ènd tchipse', 'OK': 'Oké', 'Wow': 'Woo'
+  'Redwood': 'Rèdwoude', 'séquoia': 'sékoïa', 'yes': 'yèce', 'Isaac Newton': 'Izak Nioutone', 'Let’s go': 'Lètse go', 'fish and chips': 'fiche ènd tchipse', 'OK': 'Oké', 'Wow': 'Woo'
 };
 function spoken(text) {
   var keys = Object.keys(PRONO);
